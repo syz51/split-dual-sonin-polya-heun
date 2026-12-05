@@ -23,17 +23,17 @@ Every numbered theorem, proposition, lemma, and corollary in [`paper/split-dual-
 | **Theorem 6(1)** (General Heun $s = \log x$ decay) | `general_heun_exterior_decay_c2` | `StatementScalar.lean` | `Closure/GeneralHeunDarbouxClosure.lean` |
 | **Theorem 6(2)** (Inter-singularity obstruction) | `general_heun_inter_singularity_obstruction` | `StatementScalar.lean` | `Core/GeneralHeunAndGamow.lean` |
 | **Proposition 7(1)** (Whittaker–Hill envelope) | `whittaker_hill_sdsp_bound_c2` | `StatementScalar.lean` | `Closure/GeneralHeunDarbouxClosure.lean` |
-| **Proposition 7(2)** (Darboux–Heun $\operatorname{sn}^2$ pullback) | `darboux_heun_sn2_ode_pullback` | `StatementScalar.lean` | `Closure/GeneralHeunDarbouxClosure.lean` |
+| **Proposition 7(2)** (Darboux–Heun $\mathrm{sn}^2$ pullback) | `darboux_heun_sn2_ode_pullback` | `StatementScalar.lean` | `Closure/GeneralHeunDarbouxClosure.lean` |
 | **Proposition 7(2)** (Exact Lamé specialization) | `darboux_lame_ode_pullback` | `StatementScalar.lean` | `Closure/GeneralHeunDarbouxClosure.lean` |
 
-## Shard 2 — Hyperbolic Split-DSP & Shifted Langer–$I_0$ Gamow (`comparator-gamow.json`, 6 theorems)
+## Shard 2 — Hyperbolic Split-DSP & Shifted Langer–I₀ Gamow (`comparator-gamow.json`, 6 theorems)
 
 | Printed PDF Result | Lean 4 Declaration (`SplitDualSoninPolya.*`) | Spec File | Proof Module |
 | :--- | :--- | :--- | :--- |
 | **Theorem 8** (Two-Sided Hyperbolic Split-DSP) | `hyperbolic_sdsp_two_sided_bounds` | `StatementGamow.lean` | `Closure/HyperbolicAndGamowClosure.lean` |
 | **Proposition 9** (Constant-Cap linear $M = 0$ bridge) | `constant_cap_linear_bridge` | `StatementGamow.lean` | `Closure/HyperbolicAndGamowClosure.lean` |
 | **Proposition 9** (Constant-Cap Airy/linear bridge) | `constant_cap_airy_bridge` | `StatementGamow.lean` | `Closure/HyperbolicAndGamowClosure.lean` |
-| **Theorem 10(1)** (Two-Sided Shifted Langer–$I_0$) | `gamow_langer_two_sided_c2` | `StatementGamow.lean` | `Closure/HyperbolicAndGamowClosure.lean` |
+| **Theorem 10(1)** (Two-Sided Shifted Langer–I₀) | `gamow_langer_two_sided_c2` | `StatementGamow.lean` | `Closure/HyperbolicAndGamowClosure.lean` |
 | **Theorem 10(2)** (Sharp unweighted $I_0(\Phi)$ bound) | `gamow_langer_sharp_I0_c2` | `StatementGamow.lean` | `Closure/GamowSharpAndSlepianPhaseClosure.lean` |
 | **Theorem 11** (Closed-Form Slepian Gamow phase) | `slepian_phase_closed_form_bounds` | `StatementGamow.lean` | `Closure/GamowSharpAndSlepianPhaseClosure.lean` |
 
