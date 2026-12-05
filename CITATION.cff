@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you cite this paper or its Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "Split-Potential Dual Sonin–Pólya Theory, Matrix Canonical Systems, General Heun Uniformization, and Two-Sided Shifted Langer–I₀ Gamow Tunneling Bounds"
+version: 1.0.0
+date-released: "2026-12-05"
+authors:
+  - family-names: Sun
+    given-names: Yizhe
+    email: syzroy@gmail.com
+    orcid: "https://orcid.org/0009-0005-6505-5461"
+repository-code: "https://github.com/syz51/split-dual-sonin-polya-heun"
+# Single SPDX string required by Zenodo InvenioRDM; manuscript text under paper/ is CC-BY-4.0 (see LICENSE).
+license: MIT
+keywords:
+  - Sonin-Polya theorem
+  - prolate spheroidal wave functions
+  - confluent Heun equation
+  - general Heun equation
+  - asymmetric Jacobi GPSWF
+  - Langer-Bessel Gamow tunneling
+  - matrix canonical systems
+  - matrix Schrodinger Jost solutions
+  - Lean 4
+  - formal verification
+abstract: >-
+  We introduce a unified, integral-free, Gronwall-free Split-Potential Dual Sonin–Pólya
+  (Split-DSP) theory for non-monotone scalar Sturm–Liouville equations, classically forbidden
+  tunneling zones, and noncommutative matrix differential systems. Across four pillars, we
+  establish universal four-parameter Confluent Heun exterior decay and turning-point ceilings
+  (unifying 1D PSWFs with explicit 2.116/t and elementary Liouville–Green bounds, d-dimensional
+  ball Slepian GPSWFs, Clifford PSWFs, and two-center Coulomb H₂⁺), Asymmetric Jacobi GPSWF
+  bounds with the sharp α ≥ −1/2 boundary, five-parameter General Heun s = log x uniformization
+  and Whittaker–Hill / Darboux–Lamé pullbacks, two-sided Hyperbolic Split-DSP and Shifted
+  Langer–I₀ Gamow tunneling enclosures with closed-form Slepian phase bounds, and
+  commutativity-free Matrix Canonical determinant Split-DSP, weighted matrix Sturm–Liouville,
+  dimension-free Matrix Confluent Heun decay via Schur-complement Frobenius regularity, and
+  Matrix Schrödinger Jost scattering bounds. Every numbered result (40 comparator-checked
+  theorems across three parallel shards plus 5 raw-Mathlib headline corollaries) is formally
+  verified end-to-end in Lean 4 directly from standard Mathlib definitions across five
+  independent kernels in three languages, accompanied by a 60-digit FLINT/SymPy verification suite.

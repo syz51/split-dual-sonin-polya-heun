@@ -1,0 +1,18 @@
+{
+  "challenge_module": "StatementGamow",
+  "solution_module": "SolutionGamow",
+  "theorem_names": [
+    "SplitDualSoninPolya.hyperbolic_sdsp_two_sided_bounds",
+    "SplitDualSoninPolya.constant_cap_linear_bridge",
+    "SplitDualSoninPolya.constant_cap_airy_bridge",
+    "SplitDualSoninPolya.gamow_langer_two_sided_c2",
+    "SplitDualSoninPolya.gamow_langer_sharp_I0_c2",
+    "SplitDualSoninPolya.slepian_phase_closed_form_bounds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

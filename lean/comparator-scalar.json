@@ -1,0 +1,31 @@
+{
+  "challenge_module": "StatementScalar",
+  "solution_module": "SolutionScalar",
+  "theorem_names": [
+    "SplitDualSoninPolya.sonin_polya_split_Icc_bound",
+    "SplitDualSoninPolya.heun_frobenius_regularity_and_E0_limit",
+    "SplitDualSoninPolya.heun_stage1_E0_le",
+    "SplitDualSoninPolya.heun_sdsp_exterior_decay_c2",
+    "SplitDualSoninPolya.heun_tp_ceilings_c2",
+    "SplitDualSoninPolya.dual_sonin_polya_exterior_decay_c2",
+    "SplitDualSoninPolya.heun_gamow_strict_increase_near_one",
+    "SplitDualSoninPolya.slepian_ball_gpswf_exterior_decay_c2",
+    "SplitDualSoninPolya.clifford_pswf_exterior_decay_c2",
+    "SplitDualSoninPolya.two_center_coulomb_h2plus_exterior_decay_c2",
+    "SplitDualSoninPolya.lg_exterior_decay_c2",
+    "SplitDualSoninPolya.jacobi_stage1_E0_le",
+    "SplitDualSoninPolya.jacobi_stage1_alpha_obstruction",
+    "SplitDualSoninPolya.jacobi_sdsp_exterior_decay_c2",
+    "SplitDualSoninPolya.general_heun_exterior_decay_c2",
+    "SplitDualSoninPolya.general_heun_inter_singularity_obstruction",
+    "SplitDualSoninPolya.whittaker_hill_sdsp_bound_c2",
+    "SplitDualSoninPolya.darboux_heun_sn2_ode_pullback",
+    "SplitDualSoninPolya.darboux_lame_ode_pullback"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "StatementMatrix",
+  "solution_module": "SolutionMatrix",
+  "theorem_names": [
+    "SplitDualSoninPolya.local_lyapunov_commutator_obstruction",
+    "SplitDualSoninPolya.naive_symmetrized_offdiag_obstruction",
+    "SplitDualSoninPolya.posSemidef_congruence_trace_bound",
+    "SplitDualSoninPolya.hasDerivAt_matrix_inv_of_posDef",
+    "SplitDualSoninPolya.matrix_sdsp_determinant_monotonicity_unconditional",
+    "SplitDualSoninPolya.matrix_sdsp_dual_det_monotonicity_unconditional",
+    "SplitDualSoninPolya.matrix_sdsp_primal_det_eigenvalue_bound",
+    "SplitDualSoninPolya.weighted_sl_primal_monotonicity_A_nondecreasing",
+    "SplitDualSoninPolya.weighted_sl_primal_monotonicity_A_nonincreasing",
+    "SplitDualSoninPolya.psd_mul_inv_mul_le_self",
+    "SplitDualSoninPolya.matrix_heun_frobenius_E0_limit",
+    "SplitDualSoninPolya.matrix_heun_stage1_E0_le",
+    "SplitDualSoninPolya.matrix_heun_sdsp_exterior_decay_c2",
+    "SplitDualSoninPolya.matrix_schrodinger_jost_envelope_bound_c2",
+    "SplitDualSoninPolya.matrix_schrodinger_jost_det_bound_c2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

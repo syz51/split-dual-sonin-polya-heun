@@ -1,0 +1,25 @@
+# Lean / Lake build artifacts
+lean/.lake/
+*.olean
+*.ilean
+*.c
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# LaTeX build intermediates (keep paper/*.pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+
+# OS / editors
+.DS_Store
+*.swp

@@ -1,0 +1,49 @@
+name = "split-dual-sonin-polya-heun"
+version = "1.0.0"
+defaultTargets = [
+  "SplitDualSoninPolya",
+  "SolutionScalar",
+  "SolutionGamow",
+  "SolutionMatrix",
+  "Solution",
+  "Headline",
+]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "SplitDualSoninPolya"
+
+[[lean_lib]]
+name = "SolutionScalar"
+
+[[lean_lib]]
+name = "StatementScalar"
+
+[[lean_lib]]
+name = "SolutionGamow"
+
+[[lean_lib]]
+name = "StatementGamow"
+
+[[lean_lib]]
+name = "SolutionMatrix"
+
+[[lean_lib]]
+name = "StatementMatrix"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Statement"
+
+[[lean_lib]]
+name = "Headline"

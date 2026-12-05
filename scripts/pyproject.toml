@@ -1,0 +1,9 @@
+[project]
+name = "split-dual-sonin-polya-heun-cert"
+version = "1.0.0"
+description = "Independent 60-digit FLINT/Arb and exact SymPy verification suite for Split-Potential Dual Sonin-Polya Theory, Matrix Canonical Systems, General Heun Uniformization, and Two-Sided Shifted Langer-I0 Gamow Tunneling Bounds"
+requires-python = ">=3.11"
+dependencies = [
+    "python-flint>=0.7",
+    "sympy>=1.13",
+]

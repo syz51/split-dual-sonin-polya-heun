@@ -1,0 +1,666 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Split-Potential Dual Sonin-Polya Theory, Matrix Canonical Systems, General Heun Uniformization, and Two-Sided Shifted Langer-I0 Gamow Tunneling Bounds},
+  pdfauthor={Yizhe Sun},
+  pdfsubject={Sonin-Polya theorem, prolate spheroidal wave functions, confluent and general Heun equations, Jacobi GPSWF, Langer-Bessel Gamow tunneling, matrix canonical systems, matrix Schrodinger Jost solutions, Lean 4 formal verification},
+]{hyperref}
+\emergencystretch=3em
+\hbadness=10000
+\newcommand{\code}[1]{{\normalfont\small\texttt{#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\RePart}{\mathrm{Re}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Mat}[1]{M_{#1}(\C)}
+\newcommand{\Herm}[1]{\mathcal{H}_{#1}}
+\newcommand{\PSD}[1]{\mathcal{H}_{#1}^{+}}
+\newcommand{\PD}[1]{\mathcal{H}_{#1}^{++}}
+
+\title[Split-Potential Dual Sonin--P{\'o}lya, Matrix Systems, Heun \& Gamow]{Split-Potential Dual Sonin--P{\'o}lya Theory, Matrix Canonical Systems, General Heun Uniformization, and Two-Sided Shifted Langer--$I_0$ Gamow Tunneling Bounds}
+
+\author{Yizhe Sun}
+\email{syzroy@gmail.com}
+\date{December 5, 2026}
+
+\makeatletter
+\g@addto@macro\@setauthors{%
+  \vspace{-0.55em}%
+  \begin{center}\normalfont\footnotesize\href{mailto:syzroy@gmail.com}{\texttt{syzroy@gmail.com}}\end{center}%
+  \vspace{-0.55em}%
+}
+\makeatother
+
+\subjclass[2020]{Primary 34C10, 33E30; Secondary 34E20, 34L40, 33C10, 68V20}
+\keywords{Sonin--P{\'o}lya theorem, prolate spheroidal wave functions, confluent Heun equation, general Heun equation, asymmetric Jacobi GPSWF, Langer--Bessel Gamow tunneling, matrix canonical systems, matrix Schr{\"o}dinger Jost solutions, Lean~4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+The classical Sonin--P{\'o}lya theorem yields sharp pointwise amplitude bounds for scalar Sturm--Liouville equations $w'' + P(t) w = 0$ only when the potential $P$ is monotone, and it breaks down completely in three settings: non-monotone multi-term potentials, classically forbidden tunneling zones ($Q < 0$), and noncommutative matrix differential systems where $[P(t), R(t)] \neq 0$.
+We introduce a unified, integral-free, Gronwall-free \emph{Split-Potential Dual Sonin--P{\'o}lya} (Split-DSP) theory and develop four interconnected pillars of explicit non-asymptotic bounds and sharp obstructions.
+
+First, for any scalar split $P = P_- + P_+$ with $P_-' \le 0 \le P_+'$ and $P_- \ge \Lambda$, the ratio functional $\mathcal{M}_{t_0}(t) = \frac{P_+(t_0)+\Lambda}{P_+(t)+\Lambda}(P(t)w(t)^2 + w'(t)^2)$ is nonincreasing.
+Applied to the four-parameter Confluent Heun equation $((t^2-1)\psi')' + (c^2 t^2 + \gamma t - \chi + \kappa/t^2)\psi = 0$ on $[1,\infty)$, a two-stage Stage-1/Stage-2 energy stitch yields universal pointwise exterior decay $O((t^2-1)^{-1/2})$ for all $\Delta = Q(1) \ge 0$, universal turning-point ceilings $2/\sqrt{\sigma c}$ (simple turning point, $\sigma > 0$) and $3 c^{-1/3}$ (double coalescing turning point, $\sigma = 0$), a sharp $\Delta < 0$ strict-increase obstruction, and a four-family unification covering one-dimensional prolate spheroidal wave functions (PSWFs, with explicit uniform constant $2.116/t$ for $c \ge 2, t \ge 2$, alongside an independent elementary Liouville--Green bound $2(1 + \frac{2}{3c})\exp(\frac{25}{243c})/t$), $d$-dimensional ball Slepian GPSWFs, Clifford PSWFs, and two-center Coulomb $H_2^+$ wave functions.
+
+Second, we extend Split-DSP to asymmetric Jacobi GPSWFs (resolving the exact $\alpha \ge -\frac{1}{2}$ boundary and proving the $\alpha < -\frac{1}{2}$ obstruction), rescue the five-parameter General Heun equation on $[x_0,\infty)$ ($x_0 > a > 1$) via the logarithmic Liouville--Euler pullback $s = \log x$ (with a sharp inter-singularity obstruction on $(1,a)$ for $\varepsilon \notin [0,2]$), and obtain explicit envelopes for Whittaker--Hill and elliptic Darboux--Heun / Lam{\'e} equations via the defining $\operatorname{sn}^2$ ODE.
+
+Third, inside classically forbidden tunneling zones $Q = -R < 0$, we establish two-sided Hyperbolic Split-DSP inequalities, a constant-cap Airy/linear Sturm--Wronskian bridge across turning points, a two-sided Shifted Langer--$I_0$ Gamow enclosure bracketing $\psi(\cosh\theta)$ between scaled $I_0(\Phi(\theta))$ and $I_0(\Theta(\theta))$ envelopes, a sharp unweighted lower bound $I_0(\Phi(\theta)) \le \psi(\cosh\theta)$, and closed-form Slepian tunneling phase bounds $\frac{\pi}{4} c\sqrt{t_*^2-1}\,\theta_* \le \Phi(\theta_*) \le \frac{\pi}{2} c\frac{t_*^2-1}{\sqrt{t_*}+1}$.
+
+Fourth, in the noncommutative matrix setting, we prove an exact commutator obstruction showing that no local Hermitian Lyapunov form can kill cross-terms when $[P, R] \neq 0$, and bypass it completely using PSD congruence trace dominance and Jacobi's determinant derivative: for any $m \times m$ canonical Hamiltonian system $J y' = -(H_- + H_+) y$ ($J^* = -J$, $H_-' \preceq 0 \preceq H_+'$) with \emph{zero commutativity assumptions}, both primal ($\det(H_+ + \Lambda_-)^{-1}$) and dual ($\det(H_- + \Lambda_+)$) determinant-weighted energies are globally nonincreasing.
+This yields global weighted matrix Sturm--Liouville monotonicity, dimension-free Matrix Confluent Heun exterior decay via Schur-complement Frobenius regularity ($\Delta - \Delta Q^{-1}\Delta \succeq 0$), and commutativity-free Matrix Schr{\"o}dinger Jost scattering bounds $\lVert w(x)\rVert^2 \le \frac{2 k^{2n}}{\det(k^2 I - V_{\mathrm{rep}}(x))} \lVert v\rVert^2$.
+
+Every numbered theorem, proposition, lemma, and corollary ($40$ comparator-checked declarations across three parallel shards, plus $5$ raw-Mathlib headline theorems) is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions across five independent kernels in three languages.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+The classical Sonin--P{\'o}lya theorem~\cite[Theorem~7.31.1]{Szego1975} is one of the cleanest non-asymptotic tools in the theory of second-order linear differential equations: for a scalar equation $w'' + P(t) w = 0$ with $P(t) > 0$, the modified energy $E(t) = w(t)^2 + w'(t)^2/P(t)$ satisfies $E'(t) = -(P'(t)/P(t)^2) w'(t)^2$, so $E$ is nonincreasing whenever $P' \ge 0$, whereas the dual energy $F(t) = P(t) w(t)^2 + w'(t)^2$ satisfies $F'(t) = P'(t) w(t)^2$, so $F$ is nonincreasing whenever $P' \le 0$.
+Despite its simplicity, this classical dichotomy fails abruptly in three broad regimes of special-function theory and mathematical physics:
+\begin{enumerate}
+  \item \emph{Non-monotone multi-term potentials:} Equations of Confluent Heun, Asymmetric Jacobi, General Heun, and Whittaker--Hill type~\cite{Ronveaux1995,Maier2007,KarouiSouabni2016} produce Liouville-normal potentials $P(t) = P_-(t) + P_+(t)$ combining decreasing terms ($P_-' \le 0$) and increasing terms ($P_+' \ge 0$), where neither $E$ nor $F$ is monotone.
+  \item \emph{Classically forbidden Gamow tunneling zones:} Beyond the critical turning-point threshold ($\Delta = Q(1) < 0$), solutions of $((t^2-1)\psi')' + Q(t)\psi = 0$ grow exponentially in $[1, t_*]$ before oscillating for $t > t_*$; pointwise bounds require two-sided hyperbolic/Bessel-$I_0$ comparison envelopes and closed-form phase control~\cite{Olver1997,Dunster2017}.
+  \item \emph{Noncommutative matrix systems:} For vector Sturm--Liouville equations $w'' + P(t) w = 0$ or canonical Hamiltonian systems $J y' = -H(t) y$~\cite{Remling2018,Bondarenko2026,MakarovPoltoratskiZhang2026} with Hermitian matrix potentials $P(t), H(t) \in \Herm{n}$, naive matrix generalizations of Sonin--Pólya fail due to commutator cross-terms $[P(t), R(t)] \neq 0$.
+\end{enumerate}
+
+In this paper we resolve all three regimes within a unified, completely elementary, integral-free, and Gronwall-free framework: \emph{Split-Potential Dual Sonin--P{\'o}lya} (Split-DSP) theory.
+The key algebraic observation is remarkably simple: for any split $P = P_- + P_+$ with $P_-' \le 0 \le P_+'$ and a uniform lower floor $P_-(t) \ge \Lambda$ with $P_+(t) + \Lambda > 0$, dividing the dual energy $F = P w^2 + (w')^2$ by $P_+(t) + \Lambda$ cancels the upward drift $P_+' w^2$ with zero integral or Gronwall loss:
+\[
+  \frac{d}{dt}\!\left(\frac{F(t)}{P_+(t) + \Lambda}\right)
+  = \frac{(P_+(t)+\Lambda)(P_-'(t)+P_+'(t))w^2 - P_+'(t)\big((P_-(t)+P_+(t))w^2 + (w')^2\big)}{(P_+(t)+\Lambda)^2} \le 0.
+\]
+In the noncommutative matrix setting, we prove that no local Hermitian Lyapunov matrix can eliminate the commutator obstruction, and show that the exact scalar ratio $\frac{P_+(t_0)+\Lambda}{P_+(t)+\Lambda}$ generalizes unconditionally---with \emph{zero commutativity assumptions}---to the determinant ratio $\frac{\det(H_+(t_0)+\Lambda_-)}{\det(H_+(t)+\Lambda_-)}$ via PSD congruence trace dominance ($\tr(G^{-1}H)\, G \succeq H$) and Jacobi's determinant formula $\frac{d}{dt}\det G = \det(G)\,\tr(G^{-1}G')$.
+
+Table~\ref{tab:overview} summarizes our four main pillars and their headline inequalities.
+
+\begin{table}[t]
+\centering
+\caption{Summary of the four Split-Potential Dual Sonin--P{\'o}lya pillars established and formally verified in this paper.}
+\label{tab:overview}
+\vspace{-0.4em}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pillar & Equation / Regime & Headline Non-Asymptotic Bound or Obstruction \\
+\midrule
+\S\ref{sec:scalar} & Confluent Heun, $4$-family PSWF/$H_2^+$ & $\lvert\psi(t)\rvert \le \frac{C_{\mathrm{SDSP}}}{\sqrt{t^2-1}}\lvert\psi(1)\rvert$; $3c^{-1/3}$, $\frac{2}{\sqrt{\sigma c}}$ TP; $\frac{2.116}{t}$ (1D) \\
+\S\ref{sec:heun} & Jacobi GPSWF, Gen.\ Heun, Darboux & $O((t-1)^{-(\alpha+1)/2}(t+1)^{-(\beta+1)/2})$ ($\alpha\ge -\frac{1}{2}$); $s=\log x$; Lam{\'e} \\
+\S\ref{sec:gamow} & Forbidden zone $Q = -R < 0$ & $\sqrt{\frac{\Phi}{\sqrt{R(1)}\sinh\theta}} I_0(\Phi) \le \psi \le \tilde{R}_+^{-1/4}\sqrt{\frac{\Theta}{\sinh\theta}} I_0(\Theta)$; $\Phi$ bracket \\
+\S\ref{sec:matrix} & Matrix Canonical, Heun, Schr{\"o}dinger & $\frac{\det G_+(t_0)}{\det G_+(t)} y^* H y \downarrow$; $\Delta-\Delta Q^{-1}\Delta \succeq 0$; Jost $\frac{2k^{2n}}{\det(k^2 I - V_{\mathrm{rep}})}$ \\
+\bottomrule
+\end{tabular}
+\vspace{-0.6em}
+\end{table}
+
+\subsection*{Related Work}
+Prolate spheroidal wave functions (PSWFs) and their higher-dimensional generalizations originate in Slepian--Pollak~\cite{SlepianPollak1961}, Landau--Pollak~\cite{LandauPollak1961}, and Slepian~\cite{Slepian1964}, with modern numerical and analytic foundations developed by Xiao--Rokhlin--Yarvin~\cite{XiaoRokhlinYarvin2001}, Osipov--Rokhlin--Xiao~\cite{OsipovRokhlinXiao2013}, Bonami--Jaming--Karoui~\cite{BonamiJamingKaroui2021}, Karoui--Souabni~\cite{KarouiSouabni2016}, Greengard~\cite{Greengard2024}, and Ghaffari--Souabni~\cite{GhaffariSouabni2025}.
+Uniform asymptotic expansions of PSWFs via Airy and Bessel comparison equations were developed by Dunster~\cite{Dunster2017} following Olver's turning-point theory~\cite{Olver1997}, while Maier~\cite{Maier2007} and Ronveaux~\cite{Ronveaux1995} catalogued the normal forms and symmetries of the General Heun equation (see also Idiong~\cite{Idiong2026} for recent Lam{\'e}--Heun spectral geometry).
+In the matrix setting, matrix Schr{\"o}dinger and Lieb--Thirring operators~\cite{LaptevWeidl2000}, matrix inverse Sturm--Liouville problems~\cite{Bondarenko2026}, and canonical Hamiltonian systems~\cite{Remling2018,MakarovPoltoratskiZhang2026} form active areas of spectral theory, yet non-asymptotic commutativity-free Sonin--P{\'o}lya envelopes have remained absent because local quadratic Lyapunov forms fail off the commuting locus.
+
+Three recent preprints from late 2026 address complementary questions and should be clearly differentiated from our results:
+Mori~\cite{Mori2026} proves an integrated $L^2$ exterior-mass bound $\int_{\lvert t\rvert > 1} \psi_n(t)^2\,dt \le \frac{\psi_n(1)^2}{c}\frac{2}{\pi} K(\chi_n/c^2)(1 + 15/c^2)$ restricted to deep bulk modes $0 \le n \le 4$ and $c \ge 10\pi$, whose elliptic factor $K(\chi_n/c^2)$ diverges as $\chi_n \to c^2$; by contrast, our Theorem~\ref{thm:heun-confluent} and Corollary~\ref{cor:four-families} prove pointwise uniform $O((t^2-1)^{-1/2})$ decay for all $c > 0$ and all $0 \le \chi \le c^2$, including simple ($O(c^{-1/2})$) and coalescing double ($O(c^{-1/3})$) turning points.
+Eriksson~\cite{Eriksson2026} applies classical Sonin--P{\'o}lya theory to finite-$n$ Legendre polynomials $P_n(\cos\theta)$ on $(-1,1)$, without confluent/general Heun potentials, non-monotone splitting, Gamow envelopes, or matrix systems.
+He~\cite{He2026} establishes an exterior sampling bound solely for the top discrete prolate spheroidal sequence ($n = 0$, $2\pi N W \ge 10^9$), complementary to our continuous multi-family differential bounds.
+
+\subsection*{Notation}
+Throughout, $\R$ and $\C$ denote the real and complex fields, $\Mat{n}$ denotes $n \times n$ complex matrices with conjugate transpose $M^*$, trace $\tr(M)$, determinant $\det(M)$, and Hermitian quadratic form $\langle v, M v\rangle := v^* M v$.
+We write $\Herm{n} := \{M \in \Mat{n} : M^* = M\}$, $\PSD{n} := \{M \in \Herm{n} : M \succeq 0\}$, and $\PD{n} := \{M \in \Herm{n} : M \succ 0\}$.
+For any $C^2$ function $f$ on $[a,\infty)$ (with one-sided derivatives at $a$), we write $f'$ and $f''$ for the first and second derivatives on $[a,\infty)$ (formalized in Lean~4 via \code{ContDiffOn} and \code{derivWithin}).
+
+\section{Scalar Split-Potential Dual Sonin--P{\'o}lya, Confluent Heun, and Elementary Liouville--Green}\label{sec:scalar}
+
+\subsection{The Scalar Split-Potential Dual Sonin--P{\'o}lya Principle}
+
+Let $P(t) = P_-(t) + P_+(t)$ on an interval $[t_0, t_1]$ where $P_-' \le 0$ and $P_+' \ge 0$, and let $\Lambda \in \R$ satisfy $P_-(t) \ge \Lambda$ and $P_+(t) + \Lambda > 0$ throughout $[t_0, t_1]$.
+For a solution $w$ of $w'' + P(t) w = 0$, define the Split-Potential Dual Sonin--P{\'o}lya (Split-DSP) energy functional
+\begin{equation}\label{eq:split-energy}
+  \mathcal{M}_{t_0}(t) := \frac{P_+(t_0) + \Lambda}{P_+(t) + \Lambda}\Big(P(t)\, w(t)^2 + w'(t)^2\Big).
+\end{equation}
+
+\begin{theorem}[Scalar Split-Potential Dual Sonin--P{\'o}lya]\label{thm:sdsp-master}
+Suppose $w$ is twice differentiable and $P_-, P_+$ are differentiable on $[t_0, t_1]$ with $w'' + (P_- + P_+) w = 0$, $P_-' \le 0 \le P_+'$, $P_- \ge \Lambda$, and $P_+ + \Lambda > 0$ on $[t_0, t_1]$.
+Then $\mathcal{M}_{t_0}'(s) \le 0$ for all $s \in [t_0, t_1]$, so $\mathcal{M}_{t_0}(t) \le \mathcal{M}_{t_0}(t_0)$ for every $t \in [t_0, t_1]$, and consequently
+\begin{equation}\label{eq:sdsp-amp}
+  w(t)^2 \le \frac{P(t_0)\,w(t_0)^2 + w'(t_0)^2}{P_+(t_0) + \Lambda}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Differentiating $F(s) := P(s)w(s)^2 + w'(s)^2$ along $w'' = -P w$ gives $F'(s) = P'(s)w(s)^2 = (P_-'(s)+P_+'(s))w(s)^2$.
+Hence
+\begin{align*}
+  \frac{d}{ds}\!\left(\frac{F(s)}{P_+(s)+\Lambda}\right)
+  &= \frac{(P_+(s)+\Lambda)P_-'(s)w(s)^2 - P_+'(s)\big((P_-(s)-\Lambda)w(s)^2 + w'(s)^2\big)}{(P_+(s)+\Lambda)^2} \le 0,
+\end{align*}
+since $P_+(s)+\Lambda > 0$, $P_-'(s) \le 0$, $P_+'(s) \ge 0$, and $P_-(s) - \Lambda \ge 0$.
+Thus $\mathcal{M}_{t_0}(t) \le \mathcal{M}_{t_0}(t_0) = P(t_0)w(t_0)^2 + w'(t_0)^2$.
+Since $P(t) = P_-(t) + P_+(t) \ge P_+(t) + \Lambda > 0$ and $w'(t)^2 \ge 0$, we have $(P_+(t)+\Lambda)w(t)^2 \le P(t)w(t)^2 + w'(t)^2$, and dividing by $P_+(t)+\Lambda$ yields~\eqref{eq:sdsp-amp} (\code{sonin\_polya\_split\_Icc\_bound}).
+\end{proof}
+
+\subsection{Four-Parameter Confluent Heun Equations and Universal Turning-Point Ceilings}
+
+Consider the four-parameter Confluent Heun Sturm--Liouville equation on $[1, \infty)$:
+\begin{equation}\label{eq:confluent-heun}
+  \frac{d}{dt}\!\big((t^2-1)\psi'(t)\big) + Q(t)\psi(t) = 0, \qquad Q(t) := c^2 t^2 + \gamma t - \chi + \frac{\kappa}{t^2},
+\end{equation}
+with $c > 0$ and $\chi, \gamma, \kappa \in \R$.
+Define the turning-point threshold and dimensionless margin
+\[
+  \Delta := Q(1) = c^2 + \gamma - \chi + \kappa, \qquad
+  \sigma := 1 - \frac{\gamma_-}{2 c^2} - \frac{\kappa_+}{c^2},
+\]
+where $x_+ := \max(x, 0)$ and $x_- := \max(-x, 0)$.
+Under the Liouville substitution $w(t) := \sqrt{t^2-1}\,\psi(t)$ on $(1, \infty)$, equation~\eqref{eq:confluent-heun} becomes $w'' + P(t) w = 0$ with $P(t) = \frac{Q(t)}{t^2-1} + \frac{1}{(t^2-1)^2} = P_-(t) + P_+(t)$, where
+\begin{align}\label{eq:heun-split}
+  P_-(t) &:= c^2 + \frac{\gamma_+}{t+1} + \frac{\Delta}{t^2-1} + \frac{1}{(t^2-1)^2} + \frac{\kappa_-}{t^2}, &
+  P_+(t) &:= -\frac{\gamma_-}{t+1} - \frac{\kappa_+}{t^2}.
+\end{align}
+Setting $\Lambda := c^2$ gives $P_-' \le 0 \le P_+'$, $P_- \ge c^2$, and $P_+(t) + c^2 \ge c^2 \sigma \ge 0$ (with strict positivity $P_+(t) + c^2 > 0$ for every $t > 1$) whenever $\Delta \ge 0$ and $\sigma \ge 0$.
+Define the exact $2 \times 2$ spectral matching ceiling and closed-form Split-DSP constant
+\begin{align}
+  \lambda_{\max}(u_0, q_0) &:= q_0 + \frac{1}{2}\!\left(1 + \frac{2}{u_0} + \sqrt{\Big(1 + \frac{2}{u_0}\Big)^2 + 4\Big(1 + \frac{1}{u_0}\Big)q_0}\right), \label{eq:heun-lmax}\\
+  C_{\mathrm{SDSP}}(c,\chi,\gamma,\kappa; t_0) &:= \sqrt{\frac{\lambda_{\max}(t_0^2 - 1,\, Q(t_0))}{P_+(t_0) + c^2}}. \label{eq:heun-csdsp}
+\end{align}
+
+\begin{theorem}[Four-Parameter Confluent Heun Exterior Decay, Turning-Point Ceilings, and Obstruction]\label{thm:heun-confluent}
+Let $c > 0$, $\chi, \gamma, \kappa \in \R$, and let $\psi \in C^2([1, \infty))$ solve~\eqref{eq:confluent-heun} on $[1, \infty)$.
+\begin{enumerate}
+  \item \emph{(Frobenius regularity and Stage-1 monotonicity.)} If $\Delta \ge 0$ and $\sigma \ge 0$, then $2\psi'(1) + \Delta\,\psi(1) = 0$, the Stage-1 Sonin--P{\'o}lya energy
+  \[
+    E_0(t) := \psi(t)^2 + \frac{t^2 - 1}{Q(t)}\,\psi'(t)^2
+  \]
+  satisfies $\lim_{t \to 1^+} E_0(t) = \psi(1)^2$ across all three regimes (bulk $\Delta > 0$, simple turning point $\Delta = 0, Q'(1) > 0$, and double coalescing turning point $\Delta = 0, Q'(1) = 0$), and $E_0(t) \le \psi(1)^2$ for all $t > 1$.
+  \item \emph{(Global two-stage exterior decay.)} Under $\Delta \ge 0$ and $\sigma \ge 0$, for every matching radius $t_0 > 1$ and every $t > 1$,
+  \begin{equation}\label{eq:heun-decay}
+    \lvert\psi(t)\rvert \le \frac{C_{\mathrm{SDSP}}(c,\chi,\gamma,\kappa; t_0)}{\sqrt{t^2 - 1}}\,\lvert\psi(1)\rvert.
+  \end{equation}
+  \item \emph{(Universal turning-point ceilings.)} If $c \ge 2$, $\Delta = 0$, $\gamma \le 0$, $\kappa \ge 0$, and $\sigma \ge 0$, then for every $t > 1$:
+  \begin{align}
+    \lvert\psi(t)\rvert &\le \frac{3\, c^{-1/3}}{\sqrt{t^2 - 1}}\,\lvert\psi(1)\rvert, \label{eq:heun-double-tp}\\
+    \sigma > 0 \implies \lvert\psi(t)\rvert &\le \frac{2 / \sqrt{\sigma c}}{\sqrt{t^2 - 1}}\,\lvert\psi(1)\rvert. \label{eq:heun-simple-tp}
+  \end{align}
+  \item \emph{(Sharp $\Delta < 0$ Gamow instability obstruction.)} Conversely, if $\Delta < 0$ and $\psi(1) \neq 0$, then there exists $\delta > 0$ such that $\lvert\psi(1)\rvert < \lvert\psi(t)\rvert$ for all $t \in (1, 1+\delta)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Evaluating~\eqref{eq:confluent-heun} at $t = 1$ gives $2\psi'(1) + \Delta\,\psi(1) = 0$.
+Since $Q'(t) = 2c^2 t + \gamma - 2\kappa/t^3 \ge 2c^2 t\big(1 - \frac{\gamma_-}{2c^2 t} - \frac{\kappa_+}{c^2 t^4}\big) > 0$ for $t > 1$ when $\sigma \ge 0$, $Q$ is strictly positive and strictly increasing on $(1,\infty)$, and $E_0'(t) = -\frac{2t Q(t) + (t^2-1)Q'(t)}{Q(t)^2}\psi'(t)^2 \le 0$.
+For the Frobenius limit $\lim_{t\to 1^+} E_0(t) = \psi(1)^2$, when $\Delta > 0$ the quotient $(t^2-1)/Q(t) \to 0$; when $\Delta = 0$, $2\psi'(1) = 0$ and $C^2$ regularity gives $\psi'(t)/(t-1) \to \psi''(1)$, while $Q(t)/(t-1)^2 = \frac{Q'(1)}{t-1} + c^2 + \kappa\frac{2t+1}{t^2} \ge c^2 > 0$ on $(1,\infty)$ (with limit $c^2 + 3\kappa \ge c^2$ as $t \to 1^+$ at the coalescing double turning point $Q'(1) = 0$, since $\sigma \ge 0$ and $Q'(1) = 0$ force $\kappa \ge 0$), so $\frac{t^2-1}{Q(t)}\psi'(t)^2 = (t+1)\frac{(t-1)^2}{Q(t)}\big(\frac{\psi'(t)}{t-1}\big)^2(t-1) \to 0$ (\code{heun\_frobenius\_regularity\_and\_E0\_limit}, \code{heun\_stage1\_E0\_le}).
+
+For part~(2), on $(1, t_0]$ we have $(t^2-1)\psi(t)^2 \le (t_0^2-1)E_0(t) \le (t_0^2-1)\psi(1)^2$, which is dominated by $C_{\mathrm{SDSP}}^2 \psi(1)^2$ because $\lambda_{\max}(u_0, q_0) > q_0$ and $Q(t_0) \ge (t_0^2-1)(P_+(t_0)+c^2)$.
+At $t_0$, writing $v = (\psi(t_0), \sqrt{u_0/q_0}\,\psi'(t_0))^\top$ with $u_0 = t_0^2-1, q_0 = Q(t_0)$, the quadratic form $P(t_0)w(t_0)^2 + w'(t_0)^2 = v^\top M(u_0, q_0) v$ has exact largest eigenvalue $\lambda_{\max}(u_0, q_0)$ from~\eqref{eq:heun-lmax}, so $P(t_0)w(t_0)^2 + w'(t_0)^2 \le \lambda_{\max}(u_0, q_0) E_0(t_0) \le \lambda_{\max}(u_0, q_0)\psi(1)^2$.
+Applying Theorem~\ref{thm:sdsp-master} on $[t_0, t]$ yields~\eqref{eq:heun-decay} (\code{heun\_sdsp\_exterior\_decay\_c2}).
+Part~(3) evaluates~\eqref{eq:heun-decay} at the turning-point matching radii $t_0 = \sqrt{1 + 2 c^{-2/3}}$ (double TP) and $t_0 = \sqrt{1 + c^{-1}}$ (simple TP) (\code{heun\_tp\_ceilings\_c2}).
+Part~(4) follows immediately from $\psi(1)\psi'(1) = -\frac{\Delta}{2}\psi(1)^2 > 0$, making $\frac{d}{dt}(\psi(t)^2)|_{t=1} > 0$ (\code{heun\_gamow\_strict\_increase\_near\_one}).
+\end{proof}
+
+\subsection{Four-Family Physical Unification and Elementary Liouville--Green}
+
+Specializing Theorem~\ref{thm:heun-confluent} to four classical special-function equations yields Corollary~\ref{cor:four-families}.
+For 1D PSWFs ($\gamma = \kappa = 0$, $\chi = c^2 s$, $0 \le s \le 1$), choosing $t_0 = \sqrt{1 + c^{-1}}$ simplifies~\eqref{eq:heun-csdsp} to
+\begin{equation}\label{eq:cdsp}
+  C_{\mathrm{DSP}}(c, s) := \sqrt{1 - s + \frac{1}{c} + \frac{2c + 1 + \sqrt{(2c+1)^2 + 4c(c+1)(c(1-s)+1)}}{2c^2}}.
+\end{equation}
+
+\begin{corollary}[Four-Family Physical Unification]\label{cor:four-families}
+Let $c > 0$ and $t > 1$.
+\begin{enumerate}
+  \item \emph{(1D PSWF~\cite{SlepianPollak1961,OsipovRokhlinXiao2013}.)} For $0 \le s \le 1$ and any $\psi \in C^2([1,\infty))$ solving $((t^2-1)\psi')' + (c^2 t^2 - c^2 s)\psi = 0$,
+  \[
+    \lvert\psi(t)\rvert \le \frac{C_{\mathrm{DSP}}(c, s)}{\sqrt{t^2 - 1}}\,\lvert\psi(1)\rvert, \qquad
+    \text{and for } c \ge 2,\; t \ge 2:\quad \lvert\psi(t)\rvert \le \frac{2.116}{t}\,\lvert\psi(1)\rvert.
+  \]
+  \item \emph{($d$-Dimensional Ball Slepian GPSWF~\cite{Slepian1964,Greengard2024}.)} For $d \in \N$, $\nu \in \R$, $\kappa = \nu^2 - \frac{1}{4}$, $\Delta \ge 0$, $\sigma \ge 0$, and $\Phi(t) := t^{-(d-1)/2}\varphi(t)$ where $\varphi \in C^2([1,\infty))$ solves~\eqref{eq:confluent-heun} with $\gamma = 0$,
+  \[
+    \lvert\Phi(t)\rvert \le \frac{C_{\mathrm{SDSP}}(c, \chi, 0, \nu^2-\frac{1}{4}; t_0)}{t^{(d-1)/2}\sqrt{t^2 - 1}}\,\lvert\Phi(1)\rvert \qquad (t_0 > 1).
+  \]
+  \item \emph{(Clifford PSWF~\cite{GhaffariSouabni2025}.)} With bandwidth $c = 2\pi c_{\mathrm{Cl}} > 0$, $\gamma = 0$, $\kappa = \nu^2 - \frac{1}{4}$, $\Delta \ge 0$, $\sigma \ge 0$, any $C^2$ radial Clifford PSWF satisfies~\eqref{eq:heun-decay} at $c = 2\pi c_{\mathrm{Cl}}$.
+  \item \emph{(Two-Center Coulomb $H_2^+$~\cite{Ronveaux1995}.)} Setting $\kappa = 0$ with Coulomb charge asymmetry $\gamma \in \R$, $\Delta \ge 0$, $\sigma \ge 0$, any $C^2$ radial solution satisfies~\eqref{eq:heun-decay} with $\kappa = 0$.
+\end{enumerate}
+\end{corollary}
+
+As an independent benchmark in the far exterior $t \ge 2$ of the 1D PSWF equation, we also prove a completely elementary, Airy-free Liouville--Green bound directly from the $C^2$ ODE via an explicit closed-form antiderivative of the error-control potential $Q_{\mathrm{LG}}(t; c, s) = \frac{s^2(t^2-2) - 2s(3t^4-5t^2+1) + t^2(2t^2-3)}{4c(t^2-s)^{5/2}(t^2-1)^{3/2}}$ (\code{lg\_exterior\_decay\_c2}).
+
+\begin{theorem}[Elementary Liouville--Green Uniform 1D PSWF Bound]\label{thm:lg-uniform}
+For every $c > 0$, $0 \le s \le 1$, $t \ge 2$, and every $\psi \in C^2([1,\infty))$ solving $((t^2-1)\psi')' + (c^2 t^2 - c^2 s)\psi = 0$,
+\begin{equation}\label{eq:lg-bound}
+  \lvert\psi(t)\rvert \le \frac{2\left(1 + \frac{2}{3c}\right)\exp\!\left(\frac{25}{243 c}\right)}{t}\,\lvert\psi(1)\rvert.
+\end{equation}
+\end{theorem}
+
+Table~\ref{tab:scalar-comparison} reports $60$-digit FLINT/Arb cross-checks (\code{scripts/verify\_flint.py}) comparing $C_{\mathrm{DSP}}(c, s)$, $C_{\mathrm{LG}}(c)$, and the Confluent Heun turning-point ceilings.
+Notice that the worst-case $1/t$ constant for $c \ge 2, t \ge 2$ occurs at $(c, s, t) = (2, 0, 2)$ with $\frac{2}{\sqrt{3}}C_{\mathrm{DSP}}(2,0) = 2.11537458\ldots < 2.116$, while at the turning point $s = 1$, $C_{\mathrm{DSP}}(2,1) = \sqrt{2} = 2/\sqrt{2}$ holds with exact equality and $C_{\mathrm{DSP}}(c, 1) \sim \sqrt{2 + \sqrt{2}}/\sqrt{c}$ strictly improves on $C_{\mathrm{LG}}(c) \to 2$ as $c \to \infty$.
+
+\begin{table}[t]
+\centering
+\caption{60-digit FLINT/Arb comparison of 1D PSWF constants $C_{\mathrm{DSP}}(c,s)$ vs.\ $C_{\mathrm{LG}}(c)$ and Confluent Heun turning-point ceilings: double TP at $(\gamma,\kappa)=(0,c^2)$, $t_0 = \sqrt{1+c^{-2/3}}$ vs.\ $3c^{-1/3}$, and simple TP at $(\gamma,\kappa)=(-c^2,0)$ ($\sigma=\frac{1}{2}$), $t_0 = \sqrt{1+c^{-1}}$ vs.\ $2/\sqrt{\sigma c}$.}
+\label{tab:scalar-comparison}
+\vspace{-0.4em}
+\small
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+$c$ & $C_{\mathrm{DSP}}(c,0)$ & $C_{\mathrm{DSP}}(c,0.9)$ & $C_{\mathrm{DSP}}(c,1)$ & $C_{\mathrm{LG}}(c)$ & Double TP & $3 c^{-1/3}$ & Simple TP ($\sigma=\frac{1}{2}$) \\
+\midrule
+$2$   & $1.831968$ & $1.463508$ & $1.414214$ & $2.807430$ & $1.917423$ & $2.381102$ & $1.743249 < 2.000000$ \\
+$5$   & $1.414214$ & $0.931121$ & $0.854683$ & $2.313789$ & $1.259432$ & $1.754411$ & $1.067429 < 1.264911$ \\
+$10$  & $1.252339$ & $0.697659$ & $0.594481$ & $2.155394$ & $0.946727$ & $1.392477$ & $0.746474 < 0.894427$ \\
+$50$  & $1.088971$ & $0.440048$ & $0.262234$ & $2.030841$ & $0.519290$ & $0.814325$ & $0.330873 < 0.400000$ \\
+$100$ & $1.059032$ & $0.393527$ & $0.185102$ & $2.015406$ & $0.406945$ & $0.646330$ & $0.233702 < 0.282843$ \\
+\bottomrule
+\end{tabular}
+\vspace{-0.6em}
+\end{table}
+
+\section{Asymmetric Jacobi GPSWFs, Five-Parameter General Heun Uniformization, and Darboux--Lam{\'e} / Whittaker--Hill}\label{sec:heun}
+
+\subsection{Asymmetric Jacobi GPSWFs and the Sharp \texorpdfstring{$\alpha = -\frac{1}{2}$}{alpha = -1/2} Boundary}
+
+Following Karoui--Souabni~\cite[eq.~(1)]{KarouiSouabni2016}, consider the asymmetric Jacobi GPSWF differential equation on $[1, \infty)$:
+\begin{equation}\label{eq:asym-jacobi}
+  (t^2 - 1)\varphi''(t) + \big((\alpha+1)(t+1) + (\beta+1)(t-1)\big)\varphi'(t) + (c^2 t^2 - \chi)\varphi(t) = 0,
+\end{equation}
+with $c > 0$, $\Delta = c^2 - \chi \ge 0$, and Jacobi weights $\alpha, \beta > -1$.
+Setting $p(t) := (t-1)^{\alpha+1}(t+1)^{\beta+1}$, the Liouville substitution $w(t) := p(t)^{1/2}\varphi(t)$ yields $w'' + P_{\alpha,\beta}(t) w = 0$, where
+\[
+  P_{\alpha,\beta}(t) := c^2 + \frac{\Delta_{\alpha,\beta}}{t^2-1} + \frac{1-\alpha^2}{4(t-1)^2} + \frac{1-\beta^2}{4(t+1)^2},
+  \qquad \Delta_{\alpha,\beta} := c^2 - \chi - \frac{(\alpha+1)(\beta+1)}{2}.
+\]
+Splitting each numerator into its positive and negative parts defines $P_{\alpha,\beta} = P_- + P_+$ with $P_-' \le 0 \le P_+'$ and $P_- \ge c^2$.
+At any matching point $t_0 > 1$ with $P_+(t_0) + c^2 > 0$, let $D_0 := \frac{c^2 t_0^2 - \chi}{t_0^2-1}$, $\delta_0 := \frac{\alpha+1}{2(t_0-1)^2} + \frac{\beta+1}{2(t_0+1)^2}$, $r_0 := \frac{\alpha+1}{t_0-1} + \frac{\beta+1}{t_0+1}$, $\lambda_0 := D_0 + \frac{1}{2}(\delta_0 + \sqrt{\delta_0^2 + r_0^2 D_0})$, and
+\[
+  C_{\mathrm{Jac}}(c,\chi,\alpha,\beta; t_0) := \sqrt{\frac{p(t_0)\,\lambda_0}{P_+(t_0) + c^2}}.
+\]
+
+\begin{theorem}[Asymmetric Jacobi GPSWF Decay and Sharp $\alpha = -\frac{1}{2}$ Obstruction]\label{thm:jacobi}
+Let $c > 0$, $\chi \in \R$ with $\Delta = c^2 - \chi \ge 0$, and let $\varphi \in C^2([1,\infty))$ solve~\eqref{eq:asym-jacobi}.
+\begin{enumerate}
+  \item \emph{(Stage-1 monotonicity.)} If $\alpha \ge -\frac{1}{2}$ and either $\beta \ge -\frac{1}{2}$ or ($\beta > -1$ and $\chi \ge 0$), then the unweighted Stage-1 energy $E_0(t) = \varphi(t)^2 + \frac{t^2-1}{c^2 t^2 - \chi}\varphi'(t)^2$ satisfies $E_0(t) \le \varphi(1)^2$ for all $t > 1$.
+  \item \emph{(Sharp $\alpha < -\frac{1}{2}$ obstruction.)} If $\Delta > 0$ and $\alpha < -\frac{1}{2}$, then there exists $t > 1$ such that the logarithmic weight derivative $\frac{2\alpha+1}{t-1} + \frac{2\beta+1}{t+1} + \frac{2c^2 t}{c^2 t^2 - \chi}$ is strictly negative, so Stage-1 monotonicity fails near $t = 1$.
+  \item \emph{(Global Split-DSP decay.)} Under the hypotheses of~(1), for every $t_0 > 1$ with $P_+(t_0) + c^2 > 0$ and every $t > 1$,
+  \[
+    \lvert\varphi(t)\rvert \le C_{\mathrm{Jac}}(c,\chi,\alpha,\beta; t_0)\,(t-1)^{-(\alpha+1)/2}(t+1)^{-(\beta+1)/2}\lvert\varphi(1)\rvert.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For $E_0(t)$, the derivative along~\eqref{eq:asym-jacobi} equals $-\frac{t^2-1}{c^2 t^2 - \chi}\!\left(\frac{2\alpha+1}{t-1} + \frac{2\beta+1}{t+1} + \frac{2c^2 t}{c^2 t^2-\chi}\right)\varphi'(t)^2$.
+When $\alpha \ge -\frac{1}{2}$, the coefficient is nonnegative on $(1,\infty)$ whenever $\beta \ge -\frac{1}{2}$, and also when $-1 < \beta < -\frac{1}{2}$ with $\chi \ge 0$ because $\frac{2c^2 t}{c^2 t^2 - \chi} \ge \frac{2}{t} > \frac{1}{t+1} \ge -\frac{2\beta+1}{t+1}$.
+Frobenius regularity at $t = 1$ gives $2(\alpha+1)\varphi'(1) + \Delta\varphi(1) = 0$ and $\lim_{t\to 1^+} E_0(t) = \varphi(1)^2$ (\code{jacobi\_stage1\_E0\_le}).
+For $\alpha < -\frac{1}{2}$, the pole $(2\alpha+1)/(t-1) \to -\infty$ as $t \to 1^+$ dominates all remaining bounded terms (\code{jacobi\_stage1\_alpha\_obstruction}).
+Part~(3) uses the exact algebraic matching identity $P_{\alpha,\beta}(t_0) + \frac{1}{4} r_0^2 = D_0 + \delta_0$, which bounds $P_{\alpha,\beta}(t_0)w(t_0)^2 + w'(t_0)^2 \le p(t_0)\lambda_0 E_0(t_0) \le p(t_0)\lambda_0 \varphi(1)^2$, followed by Theorem~\ref{thm:sdsp-master} (\code{jacobi\_sdsp\_exterior\_decay\_c2}).
+\end{proof}
+
+\subsection{Five-Parameter General Heun \texorpdfstring{$s = \log x$}{s = log x} Uniformization and Obstruction}
+
+Consider Maier's canonical five-parameter General Heun equation~\cite[eq.~(1.2)]{Maier2007} with $a > 1$, Fuchs' relation $\varepsilon = \alpha_{\!+\!}\! - \gamma - \delta + 1$ (writing $\alpha_{\!+\!} := \alpha+\beta$), and oscillatory exponents at infinity $\alpha\beta = \frac{1}{4}\alpha_{\!+\!}^2 + \mu^2$ ($\mu > 0$):
+\begin{equation}\label{eq:general-heun}
+  u''(x) + \left(\frac{\gamma}{x} + \frac{\delta}{x-1} + \frac{\varepsilon}{x-a}\right) u'(x) + \frac{\alpha\beta\, x - q}{x(x-1)(x-a)}\,u(x) = 0 \qquad (x \ge x_0 > a).
+\end{equation}
+In the original variable $x$, the Liouville normal potential $P_{\mathrm{Heun}}(x) \sim (\mu^2 + \frac{1}{4})/x^2 \to 0$ as $x \to \infty$, so any Split-DSP floor $\Lambda$ collapses to $0$.
+Passing to the logarithmic Euler coordinate $x = e^s$ ($s \ge s_0 = \log x_0$) and setting $W(s) := e^{\frac{\gamma-1}{2}s}(e^s-1)^{\delta/2}(e^s-a)^{\varepsilon/2} u(e^s)$ restores a strictly positive constant asymptotic floor $\Lambda = \mu^2 > 0$:
+\begin{equation}\label{eq:heun-euler-pullback}
+  W''(s) + \widetilde{P}(s)\,W(s) = 0, \qquad
+  \widetilde{P}(s) = \mu^2 + \frac{c_1}{e^s-1} + \frac{c_2}{(e^s-1)^2} + \frac{c_3}{e^s-a} + \frac{c_4}{(e^s-a)^2},
+\end{equation}
+where $A_1 = \frac{\delta(2-\delta)}{4}$, $A_a = \frac{\varepsilon(2-\varepsilon)}{4}$, $B_1 = \frac{q-\alpha\beta}{a-1} - \frac{\gamma\delta}{2} + \frac{\delta\varepsilon}{2(a-1)}$, $B_a = \frac{\alpha\beta a - q}{a(a-1)} - \frac{\gamma\varepsilon}{2a} - \frac{\delta\varepsilon}{2(a-1)}$, $c_1 = B_1 + 2A_1$, $c_2 = A_1$, $c_3 = a^2 B_a + 2a A_a$, and $c_4 = a^2 A_a$.
+Separating positive and negative parts of $c_1, \dots, c_4$ yields $\widetilde{P} = \widetilde{P}_- + \widetilde{P}_+$ with $\widetilde{P}_+(s) := -\frac{(c_1)_-}{e^s-1} - \frac{(c_2)_-}{(e^s-1)^2} - \frac{(c_3)_-}{e^s-a} - \frac{(c_4)_-}{(e^s-a)^2}$.
+
+\begin{theorem}[General Heun \texorpdfstring{$s = \log x$}{s = log x} Rescue and Inter-Singularity Obstruction]\label{thm:general-heun}
+Let $1 < a < x_0$, $\mu > 0$, and let $u \in C^2([x_0, \infty))$ solve~\eqref{eq:general-heun}.
+\begin{enumerate}
+  \item \emph{(Exterior $s = \log x$ Split-DSP bound.)} If $\widetilde{P}_+(s_0) + \mu^2 > 0$ ($s_0 = \log x_0$), then for every $x \ge x_0$,
+  \[
+    x^{\gamma-1}(x-1)^\delta(x-a)^\varepsilon\, u(x)^2
+    \le \frac{\widetilde{P}(s_0)\,W(s_0)^2 + W'(s_0)^2}{\widetilde{P}_+(s_0) + \mu^2},
+  \]
+  giving explicit exterior decay $\lvert u(x)\rvert = O(x^{-(\alpha+\beta)/2})$ as $x \to \infty$ (formalized as \code{general\_heun\_exterior\_decay\_c2}).
+  \item \emph{(Sharp inter-singularity obstruction.)} On $(1, a)$, whenever $\varepsilon < 0$ or $\varepsilon > 2$, we have $\frac{\varepsilon(2-\varepsilon)}{4(a-x)^2} \to -\infty$ as $x \to a^-$, so no uniform Split-DSP lower floor exists up to $x = a$ (\code{general\_heun\_inter\_singularity\_\allowbreak obstruction}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Bounded-Domain Whittaker--Hill and Elliptic Darboux--Heun / Lam{\'e} Pullback}
+
+Split-DSP also handles periodic and elliptic potentials directly on finite intervals.
+For Whittaker--Hill $w'' + (a + b\cos(2v) + c\cos(4v))w = 0$ on $[0, \pi/2]$ with $b, c \ge 0$, writing $\cos(4v) = 2\cos^2(2v) - 1$ splits the potential via the strictly increasing compensation term $4c\cos(2v)$ into $P_-(v) = a + (b+4c)\cos(2v) + c(2\cos^2(2v)-1)$ (nonincreasing on $[0,\pi/2]$) and $P_+(v) = -4c\cos(2v)$ (nondecreasing on $[0,\pi/2]$) with floor $\Lambda = a - b - 3c$, so $P_+(0) + \Lambda = a - b - 7c$.
+Similarly, for the Darboux--Heun equation with parameter $m = 1/a \in (0, 1)$, pulling back along any solution $x(v) \in (0, 1)$ of the defining Jacobi elliptic ODE $(x')^2 = 4x(1-x)(1-mx)$ (i.e., $x(v) = \operatorname{sn}^2(v, m)$) transforms the General Heun equation into a four-kernel Darboux potential whose specialization $\gamma = \delta = \varepsilon = \frac{1}{2}$, $\alpha = -\frac{\nu}{2}$, $\beta = \frac{\nu+1}{2}$ collapses to the classical Lam{\'e} equation $W'' + (-4mq - \nu(\nu+1)m x(v))W = 0$~\cite{Ronveaux1995,Idiong2026}.
+
+\begin{proposition}[Whittaker--Hill and Darboux--Heun / Lam{\'e} Pullback]\label{prop:whittaker-hill-darboux}
+\begin{enumerate}
+  \item \emph{(Whittaker--Hill.)} Suppose $b, c \ge 0$ satisfy $a - b - 7c > 0$. For any $w \in C^2([0, \pi/2])$ solving $w'' + (a + b\cos 2v + c\cos 4v)w = 0$ and every $v \in [0, \pi/2]$,
+  \[
+    w(v)^2 \le \frac{(a + b + c)\,w(0)^2 + w'(0)^2}{a - b - 7c} \qquad (\text{\code{whittaker\_hill\_sdsp\_bound\_c2}}).
+  \]
+  \item \emph{(Darboux--Heun and Lam{\'e}.)} Let $m > 0$, let $x$ satisfy $0 < x(v) < 1$, $m x(v) < 1$, $(x')^2 = 4x(1-x)(1-mx)$, and $x'' = 2(1 - 2(1+m)x + 3mx^2)$, and let $u$ solve the General Heun equation at $x(v)$ with $a = 1/m$. Then $W(v) := x^{\frac{\gamma-1/2}{2}}(1-x)^{\frac{\delta-1/2}{2}}(1-mx)^{\frac{\varepsilon-1/2}{2}} u(x(v))$ solves
+  \[
+    W''(v) + \left(h_D + \frac{C_0}{x} + \frac{C_1}{1-x} + \frac{C_a}{1-mx} + C_\infty x\right) W(v) = 0,
+  \]
+  with $C_0 = \frac{1}{4}-(\gamma-1)^2$, $C_1 = (1-m)(\frac{1}{4}-(\delta-1)^2)$, $C_a = -(1-m)(\frac{1}{4}-(\varepsilon-1)^2)$, $C_\infty = m(\frac{1}{4}-(\alpha-\beta)^2)$ (\code{darboux\_heun\_sn2\_ode\_pullback}).
+  When $\gamma = \delta = \varepsilon = \frac{1}{2}$, $\alpha = -\frac{\nu}{2}$, $\beta = \frac{\nu+1}{2}$, this reduces exactly to the Lam{\'e} equation $(u \circ x)'' + (-4mq - \nu(\nu+1)m x)(u \circ x) = 0$ (\code{darboux\_lame\_ode\_pullback}).
+\end{enumerate}
+\end{proposition}
+
+\section{Hyperbolic Split-DSP and Two-Sided Shifted Langer--\texorpdfstring{$I_0$}{I0} Gamow Tunneling Bounds}\label{sec:gamow}
+
+When $\Delta = Q(1) < 0$, Theorem~\ref{thm:heun-confluent}(4) shows that solutions cannot obey a decreasing Sonin--P{\'o}lya envelope near $t = 1$: the equation enters a classically forbidden tunneling zone $w'' - Q(t)w = 0$ with $Q = Q_- + Q_+ > 0$.
+We now establish both two-sided hyperbolic energy bounds and sharp Bessel-$I_0$ comparison brackets.
+
+\subsection{Two-Sided Hyperbolic Split-DSP and Constant-Cap Airy Bridge}
+
+For $w'' = (Q_- + Q_+) w$ on $[a, b]$ with $Q_-' \le 0 \le Q_+'$, floors $Q_- \ge \Lambda_+$, $Q_+ \ge \Lambda_-$, strict positivity $Q_+(t) + \Lambda_+ > 0$ and $Q_-(t) + \Lambda_- > 0$ throughout $[a, b]$, and a phase function $\Phi' \ge \sqrt{Q_- + Q_+}$, define the upper and lower hyperbolic energies
+\begin{align*}
+  \mathcal{E}_{\mathrm{up}}(t) &:= e^{-2\Phi(t)}\frac{Q_+(a)+\Lambda_+}{Q_+(t)+\Lambda_+}\big(Q(t)w(t)^2 + w'(t)^2\big), \\
+  \mathcal{E}_{\mathrm{lo}}(t) &:= e^{2\Phi(t)}\frac{Q_-(a)+\Lambda_-}{Q_-(t)+\Lambda_-}\big(Q(t)w(t)^2 + w'(t)^2\big).
+\end{align*}
+
+\begin{theorem}[Two-Sided Hyperbolic Split-DSP]\label{thm:hyperbolic-sdsp}
+Under the hypotheses above, for every $t \in [a, b]$, $\mathcal{E}_{\mathrm{up}}(t) \le \mathcal{E}_{\mathrm{up}}(a)$ and $\mathcal{E}_{\mathrm{lo}}(a) \le \mathcal{E}_{\mathrm{lo}}(t)$.
+In particular,
+\[
+  w(t)^2 \le e^{2(\Phi(t) - \Phi(a))}\,\frac{Q(a)\,w(a)^2 + w'(a)^2}{Q_+(a) + \Lambda_+} \qquad (\text{\code{hyperbolic\_sdsp\_two\_sided\_bounds}}).
+\]
+\end{theorem}
+
+\begin{proof}
+Differentiating $H(s) := Q(s)w(s)^2 + w'(s)^2$ along $w'' = Q w$ gives $H' = Q' w^2 + 4 Q w w'$.
+By AM--GM, $\lvert 4 Q w w'\rvert \le 2\sqrt{Q}(Q w^2 + (w')^2) \le 2\Phi' H$, so $H' - 2\Phi' H \le Q' w^2$ and $H' + 2\Phi' H \ge Q' w^2$.
+Multiplying by the ratio factors cancels $Q_+' w^2$ in $\mathcal{E}_{\mathrm{up}}'$ (making $\mathcal{E}_{\mathrm{up}}' \le 0$) and cancels $Q_-' w^2$ in $\mathcal{E}_{\mathrm{lo}}'$ (making $\mathcal{E}_{\mathrm{lo}}' \ge 0$).
+\end{proof}
+
+Across a turning-point neighborhood $[\theta_1, \theta_2]$ where the effective potential is bounded above by $M^2$ ($M \ge 0$), Sturm--Wronskian comparison gives an exact non-asymptotic bridge including the degenerate linear $M = 0$ limit (\code{constant\_cap\_linear\_bridge}, \code{constant\_cap\_airy\_bridge}):
+
+\begin{proposition}[Constant-Cap Airy and Linear Bridges]\label{prop:airy-bridge}
+Let $\theta_1 \le \theta_2$, $M \ge 0$, $\lambda_1 \ge 0$, and let $u > 0$ solve $u'' = P_u u$ on $[\theta_1, \theta_2]$ with $P_u \le M^2$ and $u'(\theta_1)/u(\theta_1) \le \lambda_1$.
+Then
+\[
+  u(\theta_2) \le \begin{cases}
+    u(\theta_1)\big(1 + \lambda_1(\theta_2 - \theta_1)\big), & M = 0, \\
+    u(\theta_1)\!\left(\cosh\big(M(\theta_2-\theta_1)\big) + \frac{\lambda_1}{M}\sinh\big(M(\theta_2-\theta_1)\big)\right), & M > 0.
+  \end{cases}
+\]
+\end{proposition}
+
+\subsection{Two-Sided Shifted Langer--\texorpdfstring{$I_0$}{I0} Gamow Envelopes and Slepian Phase Bounds}
+
+In hyperbolic coordinates $t = \cosh\theta$ ($\theta \in (0, \theta_*]$), the forbidden-zone equation
+\begin{equation}\label{eq:gamow-ode}
+  (t^2 - 1)\psi''(t) + 2t\,\psi'(t) - R(t)\psi(t) = 0, \qquad \psi(1) = 1,
+\end{equation}
+pulls back via $u(\theta) := \sqrt{\sinh\theta}\,\psi(\cosh\theta)$ to $u''(\theta) = \big(\widetilde{R}(\theta) + \frac{1}{4} - \frac{1}{4\sinh^2\theta}\big) u(\theta)$, where $\widetilde{R}(\theta) := R(\cosh\theta)$.
+Because $\frac{1}{4} - \frac{1}{4\sinh^2\theta} + \frac{1}{4\theta^2} \in (0, \frac{1}{3})$ for all $\theta > 0$ (so $-\frac{1}{4\theta^2} \le \frac{1}{4} - \frac{1}{4\sinh^2\theta} \le \frac{1}{3} - \frac{1}{4\theta^2}$), shifting the Langer comparison potential by $+\frac{1}{3}$ absorbs the hyperbolic singularity residual cleanly into a Bessel-$I_0$ comparison equation.
+Let $I_0(x) := \sum_{k=0}^\infty \frac{(x/2)^{2k}}{(k!)^2}$ denote the modified Bessel function of order $0$, defined directly in Mathlib as a convergent \code{tsum}.
+
+\begin{theorem}[Two-Sided Shifted Langer--\texorpdfstring{$I_0$}{I0} Gamow Enclosure and Sharp \texorpdfstring{$I_0(\Phi)$}{I0(Phi)} Bound]\label{thm:langer-gamow}
+Let $\theta_* > 0$, and let $\psi \in C^2((1, \cosh\theta_*])$ satisfy~\eqref{eq:gamow-ode} with $\psi(1) = 1$, $\psi(\cosh\theta) > 0$ on $(0, \theta_*]$, and continuous boundary limits $\psi(\cosh\theta) \to 1$, $\psi'(\cosh\theta) \to \psi'(1)$ as $\theta \to 0^+$.
+\begin{enumerate}
+  \item \emph{(Two-sided shifted Langer--$I_0$ bracket.)} Suppose $\widetilde{R}(\theta) = R(\cosh\theta) > 0$ is $C^2$ on $[0, \theta_*]$ with $\widetilde{R}' \le 0$ and $\widetilde{R}'' \le 0$.
+  Set $\Phi(\theta) := \int_0^\theta \sqrt{\widetilde{R}(s)}\,ds$ and $\Theta(\theta) := \int_0^\theta \sqrt{\widetilde{R}(s) + \frac{1}{3}}\,ds$.
+  Then for every $\theta \in (0, \theta_*]$,
+  \begin{equation}\label{eq:langer-bracket}
+    \sqrt{\frac{\Phi(\theta)}{\sqrt{\widetilde{R}(0)}\,\sinh\theta}}\, I_0\big(\Phi(\theta)\big)
+    \;\le\; \psi(\cosh\theta)
+    \;\le\; \big(\widetilde{R}(\theta) + \tfrac{1}{3}\big)^{-1/4}\sqrt{\frac{\Theta(\theta)}{\sinh\theta}}\, I_0\big(\Theta(\theta)\big).
+  \end{equation}
+  \item \emph{(Sharp unweighted $I_0(\Phi)$ lower bound.)} Suppose $\widetilde{R}(\theta) = g(\theta)^2$ with $g > 0$, $g' \le 0$ on $(0, \theta_*]$ and finite right limit $g(0^+)$, $\Phi(0^+) = 0$, $\Phi' = g$, $\Phi(\theta) \le \theta g(\theta) - \frac{1}{3}\theta^2 g'(\theta)$, and $\theta g(\theta)^2 + 2 g(\theta) g'(\theta) \le 0$ on $(0, \theta_*]$.
+  Then for every $\theta \in (0, \theta_*]$,
+  \begin{equation}\label{eq:sharp-i0}
+    I_0\big(\Phi(\theta)\big) \le \psi(\cosh\theta) \qquad (\text{\code{gamow\_langer\_sharp\_I0\_c2}}).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For part~(1), the lower comparison function $v_{\mathrm{lo}}(\theta) = \sqrt{\Phi(\theta)/\sqrt{\widetilde{R}(0)}}\,I_0(\Phi(\theta))$ and upper comparison function $v_{\mathrm{up}}(\theta) = (\widetilde{R}(\theta)+\frac{1}{3})^{-1/4}\sqrt{\Theta(\theta)}\,I_0(\Theta(\theta))$ satisfy $v_{\mathrm{lo}}''/v_{\mathrm{lo}} \le \widetilde{R} + \frac{1}{4} - \frac{1}{4\sinh^2\theta} \le v_{\mathrm{up}}''/v_{\mathrm{up}}$ on $(0, \theta_*]$ by concavity of $\widetilde{R}$ (which yields nonnegative Liouville--Green Schwarzian residual $5(\widetilde{R}')^2/(16(\widetilde{R}+1/3)^2) - \widetilde{R}''/(4(\widetilde{R}+1/3)) \ge 0$ and the phase inequalities $\theta\sqrt{\widetilde{R}} \le \Phi \le \theta\sqrt{\widetilde{R}} - \frac{1}{2}\theta^2(\sqrt{\widetilde{R}})'$).
+Sturm--Wronskian comparison on $(0, \theta_*]$ with exact $\theta \to 0^+$ ratio limits $u(\theta)/v_{\mathrm{lo}}(\theta) \to 1$ and $u(\theta)/v_{\mathrm{up}}(\theta) \to 1$ establishes~\eqref{eq:langer-bracket} (\code{gamow\_langer\_two\_sided\_c2}).
+For part~(2), the unweighted test function $v(\theta) = \sqrt{\sinh\theta}\,I_0(\Phi(\theta))$ obeys $v''/v \le u''/u$ because $I_1(\Phi)/I_0(\Phi) \ge 0$ while $\coth\theta + g'/g - g/\Phi \le 0$ (combining $\coth\theta \le \frac{1}{\theta} + \frac{\theta}{3}$, $\Phi \le \theta g - \frac{1}{3}\theta^2 g'$, and $\theta g^2 + 2 g g' \le 0$), yielding~\eqref{eq:sharp-i0}.
+\end{proof}
+
+For the 1D PSWF forbidden zone $R(t) = c^2(t_*^2 - t^2)$ ($1 < t_* = \cosh\theta_*$), the exact tunneling phase $\Phi(\theta_*) = c\int_0^{\theta_*} \sqrt{t_*^2 - \cosh^2\theta}\,d\theta$ is bracketed in closed form without elliptic integrals:
+
+\begin{theorem}[Closed-Form Slepian Gamow Tunneling Phase Bounds]\label{thm:slepian-phase}
+For every $c > 0$, $t_* > 1$, $\theta_* = \operatorname{arccosh}(t_*) > 0$, and $\Phi(\theta) = c\int_0^\theta \sqrt{t_*^2 - \cosh^2 s}\,ds$,
+\begin{equation}\label{eq:slepian-phase}
+  \frac{\pi}{4}\,c\sqrt{t_*^2 - 1}\,\theta_* \;\le\; \Phi(\theta_*) \;\le\; \frac{\pi}{2}\,c\,\frac{t_*^2 - 1}{\sqrt{t_*} + 1}
+  \qquad (\text{\code{slepian\_phase\_closed\_form\_bounds}}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+By convexity of $\cosh^2\theta$ on $[0, \theta_*]$, $t_*^2 - \cosh^2\theta \ge (t_*^2-1)(1 - (\theta/\theta_*)^2)$, whose integral on $[0, \theta_*]$ is exactly $\frac{\pi}{4}\sqrt{t_*^2-1}\,\theta_*$.
+For the upper bound, substituting $u = \sqrt{\frac{\cosh\theta - 1}{t_* - 1}} \in [0, 1]$ and bounding the Jacobian via $\sqrt{\frac{t_* + \cosh\theta}{\cosh\theta + 1}} \le \sqrt{t_*}$ (sharpened via the exact rational identity using $\arctan$ primitives on $[0, \theta_*]$) gives $\int_0^{\theta_*} \sqrt{t_*^2 - \cosh^2\theta}\,d\theta \le \frac{\pi}{2}\frac{t_*^2-1}{\sqrt{t_*}+1}$.
+\end{proof}
+
+Table~\ref{tab:gamow} shows $60$-digit FLINT/Arb cross-checks of Theorem~\ref{thm:langer-gamow} on the exact Legendre solution $\psi(t) = t$ ($R \equiv 2$, where $\psi(\cosh 1) = \cosh 1 = 1.5430806348\ldots \in [1.4446367008, 1.5442978853]$, upper ratio $1.0008$) and of Theorem~\ref{thm:slepian-phase} across $t_* \in \{1.1, 1.5, 2.0, 5.0, 10.0\}$.
+
+\begin{table}[t]
+\centering
+\caption{60-digit FLINT/Arb verification of the Slepian Gamow phase bounds~\eqref{eq:slepian-phase} at $c = 1$.}
+\label{tab:gamow}
+\vspace{-0.4em}
+\small
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$t_*$ & Lower $\frac{\pi}{4}\sqrt{t_*^2-1}\,\theta_*$ & Exact $\Phi(\theta_*)$ & Upper $\frac{\pi}{2}\frac{t_*^2-1}{\sqrt{t_*}+1}$ & Lower$/\Phi$ & Upper$/\Phi$ \\
+\midrule
+$1.1$  & $0.15964671$ & $0.16091197$ & $0.16100439$ & $0.9921$ & $1.0006$ \\
+$1.5$  & $0.84510598$ & $0.87318218$ & $0.88257105$ & $0.9678$ & $1.0108$ \\
+$2.0$  & $1.79152305$ & $1.89091924$ & $1.95193543$ & $0.9474$ & $1.0323$ \\
+$5.0$  & $8.82047355$ & $9.82805133$ & $11.64966623$ & $0.8975$ & $1.1853$ \\
+$10.0$ & $23.39087834$ & $26.79643818$ & $37.36147587$ & $0.8729$ & $1.3943$ \\
+\bottomrule
+\end{tabular}
+\vspace{-0.6em}
+\end{table}
+
+\section{Commutativity-Free Matrix Canonical Systems, Matrix Confluent Heun, and Matrix Schr{\"o}dinger Jost Bounds}\label{sec:matrix}
+
+\subsection{The Local Lyapunov Commutator Obstruction and PSD Trace Dominance}
+
+Consider a vector Sturm--Liouville system $w'' + P(t) w = 0$ with $P(t) \in \PD{n}$, and test a general Hermitian quadratic Lyapunov form $\mathcal{L}(t) = \langle y(t), M(t) y(t)\rangle$ with $y = (w, w')^\top$ and $M = \bigl(\begin{smallmatrix} Q & S \\ S^* & R \end{smallmatrix}\bigr) \in \Herm{2n}$.
+Its time derivative along $w'' = -P w$ is $\mathcal{L}' = \langle y, \mathcal{D}\, y\rangle$, where the dissipation block matrix is
+\[
+  \mathcal{D}(P, Q, S, R; Q', S', R') :=
+  \begin{pmatrix} Q' - P S^* - S P & S' + Q - P R \\ (S')^* + Q - R P & R' + S + S^* \end{pmatrix}.
+\]
+Even at frozen coefficients ($Q' = S' = R' = 0$), noncommutativity creates an insurmountable obstruction for local Hermitian Lyapunov forms:
+
+\begin{proposition}[Commutator Obstruction and PSD Congruence Trace Dominance]\label{prop:matrix-obstruction}
+Let $P \in \PD{n}$ and $Q, R \in \Herm{n}$.
+\begin{enumerate}
+  \item \emph{(Exact local obstruction.)} $-\mathcal{D}(P, Q, S, R; 0, 0, 0) \succeq 0$ if and only if $S + S^* = 0$, $Q = P R$, $P R = R P$, and $P S = S P$ (\code{local\_lyapunov\_commutator\_obstruction}).
+  \item \emph{(Naive symmetrization fails.)} Whenever $P R \neq R P$, the symmetrized choice $Q = \frac{1}{2}(PR + RP)$, $S = 0$ fails $-\mathcal{D} \succeq 0$ (\code{naive\_symmetrized\_offdiag\_obstruction}).
+  For example, $P = \bigl(\begin{smallmatrix} 3 & 1 \\ 1 & 2 \end{smallmatrix}\bigr)$, $R = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & 1/2 \end{smallmatrix}\bigr)$, and $y = (1, 0, 0, 1)^\top$ yield $y^* \mathcal{D} y = +\frac{1}{2} > 0$.
+  \item \emph{(PSD congruence trace dominance.)} For every $G \in \PD{n}$ and $H \in \PSD{n}$, letting $\tau := \RePart\tr(G^{-1} H) \ge 0$, we have $\tau G - H \succeq 0$ (\code{posSemidef\_congruence\_trace\_bound}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), a block Hermitian matrix $\bigl(\begin{smallmatrix} A & B \\ B^* & C \end{smallmatrix}\bigr) \succeq 0$ with $C = -(S+S^*)$ and $A = P S^* + S P$: setting $C \succeq 0$ implies $\tr(P^{-1/2} A P^{-1/2}) = \tr(S^* + S) = -\tr(C) \le 0$, while $A \succeq 0$ forces $A = 0$ and $C = 0$, hence $S+S^* = 0$ and $B = -(Q - PR) = 0$, which forces $PR = Q = Q^* = RP$ and $PS = SP$.
+Part~(2) is immediate from~(1) because $Q = \frac{1}{2}(PR+RP) \neq PR$ when $PR \neq RP$.
+For~(3), write $K := G^{-1/2} H G^{-1/2} \in \PSD{n}$; spectral diagonalization gives $K \preceq \tr(K) I_n = \RePart\tr(G^{-1} H) I_n$, and congruence by $G^{1/2}$ yields $H \preceq \tau G$.
+\end{proof}
+
+\subsection{Commutativity-Free Matrix Canonical Determinant Split-DSP}
+
+Proposition~\ref{prop:matrix-obstruction}(3) is the exact noncommutative substitute for scalar division: combining $H_+' \preceq \RePart\tr(G_+^{-1} H_+') G_+$ with Jacobi's determinant derivative $\frac{d}{dt}\det G_+ = \det(G_+)\,\tr(G_+^{-1} G_+')$ eliminates all commutativity assumptions.
+We first record the matrix-inverse derivative lemma needed for the dual system:
+
+\begin{lemma}[Matrix-Inverse Derivative on \texorpdfstring{$\PD{m}$}{PD(m)}]\label{lem:matrix-inv-deriv}
+If $H : \R \to \Mat{m}$ is entrywise differentiable at $t$ with derivative $H'$ and $H(t) \in \PD{m}$, then $s \mapsto H(s)^{-1}$ is entrywise differentiable at $t$ with derivative $-H(t)^{-1} H' H(t)^{-1}$ (\code{hasDerivAt\_matrix\_inv\_of\_posDef}).
+\end{lemma}
+
+Consider now any $m \times m$ canonical Hamiltonian system~\cite{Remling2018,MakarovPoltoratskiZhang2026}
+\begin{equation}\label{eq:canonical-system}
+  J y'(s) = -\big(H_-(s) + H_+(s)\big) y(s), \qquad J^* = -J,
+\end{equation}
+on $[t_0, t]$ with entrywise differentiable Hermitian matrix curves $H_-, H_+ : [t_0, t] \to \Herm{m}$ satisfying $H_-' \preceq 0 \preceq H_+'$ and \emph{zero commutativity assumptions} among $J, H_-, H_+, H_-', H_+'$.
+
+\begin{theorem}[Commutativity-Free Primal and Dual Matrix Canonical Determinant Split-DSP]\label{thm:matrix-canonical}
+Let $y$ solve~\eqref{eq:canonical-system} on $[t_0, t]$ with $H_-' \preceq 0 \preceq H_+'$ on $[t_0, t]$.
+\begin{enumerate}
+  \item \emph{(Primal determinant monotonicity.)} Let $\Lambda_- \in \Herm{m}$ satisfy $H_-(s) \succeq \Lambda_-$ and $G_+(s) := H_+(s) + \Lambda_- \in \PD{m}$ on $[t_0, t]$. Setting $H := H_- + H_+$, we have
+  \begin{equation}\label{eq:matrix-primal-det}
+    \frac{\det G_+(t_0)}{\det G_+(t)}\,\langle y(t), H(t) y(t)\rangle \le \langle y(t_0), H(t_0) y(t_0)\rangle
+  \end{equation}
+  (\code{matrix\_sdsp\_determinant\_monotonicity\_unconditional}).
+  \item \emph{(Dual determinant monotonicity.)} Let $\Lambda_+ \in \Herm{m}$ satisfy $H(s) \in \PD{m}$, $H_+(s) \succeq \Lambda_+$, and $G_-(s) := H_-(s) + \Lambda_+ \in \PD{m}$ on $[t_0, t]$. Then
+  \begin{equation}\label{eq:matrix-dual-det}
+    \frac{\det G_-(t)}{\det G_-(t_0)}\,\langle y(t), J^* H(t)^{-1} J\, y(t)\rangle \le \langle y(t_0), J^* H(t_0)^{-1} J\, y(t_0)\rangle
+  \end{equation}
+  (\code{matrix\_sdsp\_dual\_det\_monotonicity\_unconditional}).
+  \item \emph{(Primal eigenvalue-product amplitude bound.)} Under~(1), if $\mu_1(t) \le \dots \le \mu_m(t)$ are the eigenvalues of $G_+(t) \in \PD{m}$, then
+  \[
+    \lVert y(t)\rVert^2 \le \frac{\prod_{j=2}^m \mu_j(t)}{\det G_+(t_0)}\,\langle y(t_0), H(t_0) y(t_0)\rangle
+    \qquad (\text{\code{matrix\_sdsp\_primal\_det\_eigenvalue\_bound}}).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), because $J^* = -J$ and $H^* = H$, $\frac{d}{ds}\langle y, H y\rangle = \langle y', H y\rangle + \langle y, H y'\rangle + \langle y, H' y\rangle = -\langle y', J y'\rangle - \langle J y', y'\rangle + \langle y, H' y\rangle = \langle y, (H_-' + H_+') y\rangle$.
+Since $H_-' \preceq 0$, Proposition~\ref{prop:matrix-obstruction}(3) gives $H_+' \preceq \tau_+(s) G_+(s) \preceq \tau_+(s) H(s)$ with $\tau_+(s) = \RePart\tr(G_+(s)^{-1} H_+'(s))$.
+By Jacobi's determinant derivative (proved purely from Mathlib's adjugate identity), $\frac{d}{ds}\det G_+(s) = \det(G_+(s))\,\tau_+(s)$, so $\frac{d}{ds}\!\big(\frac{\det G_+(t_0)}{\det G_+(s)}\langle y, H y\rangle\big) \le 0$.
+For~(2), Lemma~\ref{lem:matrix-inv-deriv} and~\eqref{eq:canonical-system} give $\frac{d}{ds}\langle y, J^* H^{-1} J y\rangle = -\langle y, J^* H^{-1} (H_-' + H_+') H^{-1} J y\rangle$.
+Since $H_+' \succeq 0$ and $-H_-' \succeq 0$, Proposition~\ref{prop:matrix-obstruction}(3) yields $-H_-' \preceq \RePart\tr(G_-^{-1}(-H_-')) G_- \preceq \RePart\tr(G_-^{-1}(-H_-')) H$, so multiplying by $\det G_-(s)$ produces a nonpositive derivative.
+Part~(3) follows from $\mu_1(t)\lVert y(t)\rVert^2 \le \langle y(t), G_+(t) y(t)\rangle \le \langle y(t), H(t) y(t)\rangle$ and $\det G_+(t) = \mu_1(t)\prod_{j=2}^m \mu_j(t)$.
+\end{proof}
+
+Embedding the weighted matrix Sturm--Liouville system $(A(s) w'(s))' + (P_-(s) + P_+(s)) w(s) = 0$ into a $2n \times 2n$ canonical system with $y = (w, A w')^\top$, $J = \bigl(\begin{smallmatrix} 0 & I \\ -I & 0 \end{smallmatrix}\bigr)$, and $H = \operatorname{diag}(P_- + P_+, A^{-1})$ yields Corollary~\ref{cor:weighted-sl} directly from Theorem~\ref{thm:matrix-canonical}(1) (\code{weighted\_sl\_primal\_monotonicity\_A\_nondecreasing}, \code{weighted\_sl\_primal\_monotonicity\_A\_nonincreasing}):
+
+\begin{corollary}[Global Weighted Matrix Sturm--Liouville Monotonicity]\label{cor:weighted-sl}
+Let $w$ solve $(A w')' + (P_- + P_+)w = 0$ on $[t_0, t]$ with $A(s) \in \PD{n}$, $P_-' \preceq 0 \preceq P_+'$, $P_- \succeq \Lambda_-$, and $G_+(s) = P_+(s) + \Lambda_- \in \PD{n}$.
+Set $F(s) := \langle w(s), (P_-(s)+P_+(s)) w(s)\rangle + \langle w'(s), A(s) w'(s)\rangle$.
+\begin{enumerate}
+  \item If $A'(s) \succeq 0$ on $[t_0, t]$, then $\frac{\det G_+(t_0)}{\det G_+(t)} F(t) \le F(t_0)$.
+  \item If $A'(s) \preceq 0$ on $[t_0, t]$, then $\frac{\det G_+(t_0)}{\det G_+(t)}\frac{\det A(t)}{\det A(t_0)} F(t) \le F(t_0)$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Dimension-Free Matrix Confluent Heun Exterior Decay}
+
+For coupled $n$-channel Confluent Heun systems
+\begin{equation}\label{eq:matrix-heun}
+  \frac{d}{dt}\!\big((t^2 - 1)\Psi'(t)\big) + Q(t)\Psi(t) = 0, \qquad
+  Q(t) := t^2 C^2 + t(\Gamma_+ - \Gamma_-) - X + \frac{1}{t^2}(K_+ - K_-),
+\end{equation}
+a scalar-envelope variant of Split-DSP eliminates the $\det$ dimension factor completely.
+Suppose $C, X \in \Herm{n}$, $\Gamma_+, \Gamma_-, K_+, K_- \in \PSD{n}$, $C^2 \succeq c_{\min}^2 I_n$ ($c_{\min} > 0$), $\Delta := Q(1) \succeq 0$, $\Gamma_- \preceq 2\beta_\Gamma C^2$, and $K_+ \preceq \beta_K C^2$ with $\beta_\Gamma, \beta_K \ge 0$ and $\sigma := 1 - \beta_\Gamma - \beta_K \ge 0$.
+Define the dimension-free scalar envelope $\alpha(t) := 1 - \frac{2\beta_\Gamma}{t+1} - \frac{\beta_K}{t^2} > 0$ ($t > 1$).
+
+\begin{theorem}[Dimension-Free Commutativity-Free Matrix Confluent Heun Decay]\label{thm:matrix-heun}
+Under the hypotheses above (with \emph{zero commutativity assumptions} among $C, X, \Gamma_\pm, K_\pm$), let $\Psi \in C^2([1,\infty); \C^n)$ solve~\eqref{eq:matrix-heun}.
+\begin{enumerate}
+  \item \emph{(Schur-complement dominance.)} For any $\Delta \in \PSD{n}$ and $Q \in \PD{n}$ with $Q \succeq \Delta$, $\Delta - \Delta Q^{-1}\Delta \succeq 0$ (\code{psd\_mul\_inv\_mul\_le\_self}).
+  \item \emph{(3-regime Matrix Frobenius limit and Stage-1 monotonicity.)} The Stage-1 matrix energy
+  \[
+    E_0(t) := \lVert\Psi(t)\rVert^2 + (t^2 - 1)\langle \Psi'(t), Q(t)^{-1}\Psi'(t)\rangle
+  \]
+  satisfies $\lim_{t\to 1^+} E_0(t) = \lVert\Psi(1)\rVert^2$ and $E_0(t) \le \lVert\Psi(1)\rVert^2$ for all $t > 1$, formalized in \code{matrix\_heun\_frobenius\_E0\_limit} and \code{matrix\_heun\_stage1\_E0\_le}.
+  \item \emph{(Dimension-free exterior decay.)} For any $t_0 > 1$ and $q_{\max} \in \R$ with $Q(t_0) \preceq q_{\max} I_n$, every $t > 1$ satisfies
+  \begin{equation}\label{eq:matrix-heun-decay}
+    \lVert\Psi(t)\rVert^2 \le \frac{\lambda_{\max}(t_0^2-1, q_{\max})}{\alpha(t_0)\,c_{\min}^2}\,\frac{\lVert\Psi(1)\rVert^2}{t^2 - 1}
+    \qquad (\text{\code{matrix\_heun\_sdsp\_exterior\_decay\_c2}}).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For~(1), writing $Q = \Delta + E$ ($E \succeq 0$), $(I - \Delta Q^{-1})\Delta(I - Q^{-1}\Delta) + \Delta Q^{-1} E Q^{-1} \Delta = \Delta - \Delta Q^{-1}\Delta$ expresses the difference as a sum of two PSD congruences.
+For~(2), evaluating~\eqref{eq:matrix-heun} at $t = 1$ gives $2\Psi'(1) + \Delta\Psi(1) = 0$.
+Expanding $\Psi'(t) = -\frac{1}{2}\Delta\Psi(1) + (t-1)r(t)$ with $r(t)$ bounded near $1^+$ and splitting via Cauchy--Schwarz yields $(t^2-1)\langle\Psi'(t), Q(t)^{-1}\Psi'(t)\rangle \le \frac{1}{2}(t^2-1)\langle\Psi(1), \Delta Q(t)^{-1}\Delta \Psi(1)\rangle + 2(t^2-1)(t-1)^2\langle r(t), Q(t)^{-1}r(t)\rangle$.
+By~(1), the first term is at most $\frac{1}{2}(t^2-1)\langle\Psi(1), \Delta\Psi(1)\rangle \to 0$; for the second term, $Q(t) \succeq (t-1)^2 C^2 \succeq c_{\min}^2(t-1)^2 I_n$ bounds $(t-1)^2 Q(t)^{-1} \preceq c_{\min}^{-2} I_n$, so $(t^2-1)(t-1)^2\langle r(t), Q(t)^{-1}r(t)\rangle \to 0$ even when $\Delta$ has a nontrivial kernel (accommodating mixed bulk, simple, and double turning-point channels simultaneously).
+Monotonicity $E_0'(t) \le 0$ uses Lemma~\ref{lem:matrix-inv-deriv} and $Q'(t) \succ 0$.
+For~(3), passing to $w = \sqrt{t^2-1}\,\Psi$, the dimension-free scalar envelope $\frac{\alpha(t_0)}{\alpha(t)}(\langle w, P w\rangle + \lVert w'\rVert^2)$ is nonincreasing because $P_+'(t) \preceq \alpha'(t) C^2 \preceq \frac{\alpha'(t)}{\alpha(t)} P(t)$, and diagonalizing $Q(t_0)$ matches $E_0(t_0)$ to $\lambda_{\max}(t_0^2-1, q_{\max}) \lVert\Psi(1)\rVert^2$.
+\end{proof}
+
+\subsection{Commutativity-Free Matrix Schr{\"o}dinger Jost Scattering Bounds}
+
+Finally, consider the $n$-channel matrix Schr{\"o}dinger scattering equation $-w'' + (V_{\mathrm{att}}(x) + V_{\mathrm{rep}}(x)) w = k^2 w$ on $[x_0, \infty)$ ($k > 0$) with an attractive potential $V_{\mathrm{att}} \preceq 0$, $V_{\mathrm{att}}' \succeq 0$ and a repulsive potential $V_{\mathrm{rep}}' \preceq 0$ with $k^2 I_n - V_{\mathrm{rep}} \succ 0$ (\emph{zero commutativity} between $V_{\mathrm{att}}$ and $V_{\mathrm{rep}}$).
+Applying backward Dual Split-DSP on $[x, R]$ and passing to the Jost scattering limit $R \to +\infty$ yields both a dimension-free scalar-envelope bound and a determinant bound (\code{matrix\_schrodinger\_jost\_envelope\_bound\_c2}, \code{matrix\_schrodinger\_jost\_det\_bound\_c2}):
+
+\begin{theorem}[Commutativity-Free Matrix Schr{\"o}dinger Jost Scattering Bounds]\label{thm:matrix-schrodinger}
+Let $k > 0$, $x_0 \in \R$, $v \in \C^n$, and let $w \in C^2([x_0, \infty); \C^n)$ solve $-w'' + (V_{\mathrm{att}} + V_{\mathrm{rep}})w = k^2 w$ with $V_{\mathrm{att}} \preceq 0$, $V_{\mathrm{att}}' \succeq 0$, $G_{\mathrm{rep}}(s) := k^2 I_n - V_{\mathrm{rep}}(s) \in \PD{n}$, and Jost dual energy limit
+\[
+  \lim_{s \to +\infty}\Big(\lVert w(s)\rVert^2 + \langle w'(s), (k^2 I_n - V_{\mathrm{att}}(s) - V_{\mathrm{rep}}(s))^{-1} w'(s)\rangle\Big) = 2\lVert v\rVert^2.
+\]
+\begin{enumerate}
+  \item \emph{(Dimension-free scalar-envelope Jost bound.)} If $V_{\mathrm{rep}}(s) = \phi(s) B$ with $0 \preceq B \preceq I_n$, $\phi(s) < k^2$, $\phi'(s) \le 0$, and $\phi(s) \to 0$ as $s \to +\infty$, then for every $x \ge x_0$,
+  \[
+    \lVert w(x)\rVert^2 \le \frac{2}{1 - \phi(x)/k^2}\,\lVert v\rVert^2.
+  \]
+  \item \emph{(General determinant Jost bound.)} If $V_{\mathrm{rep}}'(s) \preceq 0$ and $\det(k^2 I_n - V_{\mathrm{rep}}(s)) \to k^{2n}$ as $s \to +\infty$, then for every $x \ge x_0$,
+  \[
+    \lVert w(x)\rVert^2 \le \frac{2 k^{2n}}{\det(k^2 I_n - V_{\mathrm{rep}}(x))}\,\lVert v\rVert^2.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Formal Verification Architecture and Numerical Cross-Checks}\label{sec:verification}
+
+Every numbered theorem, proposition, lemma, and corollary in Sections~\ref{sec:intro}--\ref{sec:matrix} is formally verified end-to-end in Lean~4 (\code{leanprover/lean4:v4.36.0}, pinned Mathlib \code{v4.36.0}) with \code{autoImplicit = false}, zero \code{sorry}, zero custom axioms, zero axiomatic wrappers, and strictly the three standard Lean axioms \code{[propext, Classical.choice, Quot.sound]}.
+To keep verification fast, modular, and comfortably within runner memory budgets, the $40$ specification theorems are partitioned across three disjoint parallel comparator shards (Table~\ref{tab:shards}), accompanied by \code{lean/Headline.lean}, whose five flagship corollaries are stated directly in raw Mathlib primitives with zero custom definitions for a five-minute referee audit.
+
+\begin{table}[t]
+\centering
+\caption{Summary of the three sharded 5-kernel Lean~4 verification packages ($40$ comparator-checked theorems plus $5$ raw-Mathlib \code{Headline.lean} corollaries).}
+\label{tab:shards}
+\vspace{-0.4em}
+\small
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Shard & Config & Theorems & Scope Covered \\
+\midrule
+Scalar & \code{comparator-scalar.json} & $19$ & Thms.~\ref{thm:sdsp-master}--\ref{thm:heun-confluent}, \ref{thm:lg-uniform}--\ref{thm:general-heun}, Cor.~\ref{cor:four-families}, Prop.~\ref{prop:whittaker-hill-darboux} \\
+Gamow  & \code{comparator-gamow.json}  & $6$  & Thms.~\ref{thm:hyperbolic-sdsp}, \ref{thm:langer-gamow}, \ref{thm:slepian-phase}, Prop.~\ref{prop:airy-bridge} \\
+Matrix & \code{comparator-matrix.json} & $15$ & Prop.~\ref{prop:matrix-obstruction}, Lem.~\ref{lem:matrix-inv-deriv}, Thms.~\ref{thm:matrix-canonical}, \ref{thm:matrix-heun}, \ref{thm:matrix-schrodinger}, Cor.~\ref{cor:weighted-sl} \\
+\bottomrule
+\end{tabular}
+\vspace{-0.6em}
+\end{table}
+
+Each shard is verified in clean, unmodified upstream GitHub Actions CI across \textbf{five independent Lean kernels in three languages}:
+(1) the official C++ Lean kernel inside \code{bwrap}-sandboxed \code{lake comparator}, \code{lake build --wfail}, \code{leanchecker}, and \code{leanchecker-paranoid};
+(2) the Rust kernel \code{nanoda\_bin} (\code{ammkrn/nanoda\_lib}) inside sandboxed \code{lake comparator};
+(3) the Aeneas-verified Rust checker \code{con-ron --verified} on SHA-256-verified NDJSON proof exports;
+(4) the formally verified Lean checker \code{con-leche --verified} on the same exports; and
+(5) Mario Carneiro's pure-Lean kernel \code{lean4lean --fresh Headline} replaying the full transitive closure.
+A complete 1-to-1 mapping from every printed theorem number to its Lean~4 declaration appears in \code{lean/INDEX.md}, and every subtle modeling choice (such as taking \code{derivWithin} on $[1,\infty)$, expressing matrix inequalities via Hermitian quadratic forms \code{sdspQuadFormRe}, and factoring the 1D PSWF $c \ge 2$ bound via exact rational $2116/1000$) is documented transparently in \code{lean/DEPARTURES.md}.
+Independently, \code{scripts/verify\_flint.py} runs $60$-digit FLINT/Arb ball-arithmetic and exact SymPy cross-checks reproducing Tables~\ref{tab:scalar-comparison}--\ref{tab:gamow} and the explicit noncommutative matrix examples of Section~\ref{sec:matrix}.
+
+\section*{Acknowledgments and Transparency Disclosure}
+
+The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline.
+Large-language-model agents (Gemini~4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean~4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits.
+The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean~4 kernels listed in Section~\ref{sec:verification}, whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{lean/SplitDualSoninPolya/Defs.lean}, \code{lean/Statement*.lean}, and \code{lean/Headline.lean}).
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
