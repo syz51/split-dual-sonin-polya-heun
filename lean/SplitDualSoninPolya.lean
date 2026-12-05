@@ -1,6 +1,7 @@
 import SplitDualSoninPolya.Defs
 import SplitDualSoninPolya.Foundations.BesselI0
 import SplitDualSoninPolya.Foundations.JacobiDetDeriv
+import SplitDualSoninPolya.Foundations.JacobiElliptic
 import SplitDualSoninPolya.Foundations.SturmWronskian
 import SplitDualSoninPolya.Foundations.VolterraGronwall
 import SplitDualSoninPolya.Core.ProlateExteriorDecay

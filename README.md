@@ -29,7 +29,7 @@ is nonincreasing along $w'' + P w = 0$. Applied to the four-parameter Confluent 
 
 - **Asymmetric Jacobi GPSWFs (Theorem 5):** Global Split-DSP decay $O((t-1)^{-(\alpha+1)/2}(t+1)^{-(\beta+1)/2})$ for $\alpha \ge -\frac{1}{2}$ (with $\beta \ge -\frac{1}{2}$, or $\beta > -1$ and $\chi \ge 0$), paired with a sharp obstruction proving Stage-1 monotonicity fails for every $\alpha < -\frac{1}{2}$.
 - **General Heun logarithmic rescue (Theorem 6):** Passing to $s = \log x$ restores a strictly positive asymptotic floor $\Lambda = \mu^2 > 0$ on $[x_0, \infty)$ ($x_0 > a > 1$), giving explicit $O(x^{-(\alpha+\beta)/2})$ decay, paired with the sharp inter-singularity obstruction on $(1, a)$ for $\varepsilon \notin [0, 2]$.
-- **Periodic & elliptic uniformization (Proposition 7):** Explicit Whittaker–Hill envelope $(a + b + c)/(a - b - 7c)$ on $[0, \pi/2]$ and exact Darboux–Heun pullback along the defining Jacobi elliptic $\mathrm{sn}^2$ ODE specializing cleanly to Lamé's equation.
+- **Periodic & elliptic uniformization (Proposition 7):** Explicit Whittaker–Hill envelope $(a + b + c)/(a - b - 7c)$ on $[0, \pi/2]$ and exact Darboux–Heun pullback along the real Jacobi elliptic function $\mathrm{sn}^2(v \mid m)$ specializing cleanly to Lamé's equation.
 
 ### 3. Hyperbolic Split-DSP & Two-Sided Shifted Langer–I₀ Gamow Tunneling Bounds (Theorems 8, 10–11, Proposition 9)
 
@@ -84,7 +84,7 @@ Every numbered theorem, proposition, lemma, and corollary (40 comparator-checked
 │   ├── DEPARTURES.md                     # Transparent paper-vs.-Lean modeling notes
 │   └── SplitDualSoninPolya/
 │       ├── Defs.lean                     # Minimal proof-free shared definitions
-│       ├── Foundations/                  # JacobiDetDeriv, VolterraGronwall, BesselI0, SturmWronskian
+│       ├── Foundations/                  # JacobiDetDeriv, JacobiElliptic, VolterraGronwall, BesselI0, SturmWronskian
 │       ├── Core/                         # Prolate, Split-DSP, GeneralHeun/Gamow, Matrix Split-DSP
 │       ├── Closure/                      # End-to-end C^2 ODE & matrix closures (10 modules)
 │       └── VerifyAxioms.lean             # #print axioms audit across all 45 theorems

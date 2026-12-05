@@ -202,17 +202,17 @@ theorem whittaker_hill_sdsp_bound_c2 {a b c v : ℝ} {w w' : ℝ → ℝ}
   sorry
 
 theorem darboux_heun_sn2_ode_pullback
-    {m q α β γ δ v : ℝ} {x x' u u' u'' : ℝ → ℝ}
-    (hm : 0 < m) (hx0 : 0 < x v) (hx1 : x v < 1) (hxm : m * x v < 1)
-    (hx_d : HasDerivAt x (x' v) v)
-    (hx'_d : HasDerivAt x' (2 * (1 - 2 * (1 + m) * x v + 3 * m * (x v) ^ 2)) v)
-    (hx_ell : (x' v) ^ 2 = 4 * x v * (1 - x v) * (1 - m * x v))
-    (hu_d : HasDerivAt u (u' (x v)) (x v))
-    (hu'_d : HasDerivAt u' (u'' (x v)) (x v))
+    {m q α β γ δ v : ℝ} {u u' u'' : ℝ → ℝ}
+    (hm0 : 0 < m) (hm1 : m < 1) (hv : v ∈ Set.Ioo 0 (ellipticK m))
+    (hu_d : HasDerivAt u (u' (jacobiSnSq m v)) (jacobiSnSq m v))
+    (hu'_d : HasDerivAt u' (u'' (jacobiSnSq m v)) (jacobiSnSq m v))
     (hode :
+      let x := jacobiSnSq m v
       let ε : ℝ := α + β - γ - δ + 1
-      u'' (x v) + (γ / x v + δ / (x v - 1) + ε / (x v - 1 / m)) * u' (x v) +
-        (α * β * x v - q) / (x v * (x v - 1) * (x v - 1 / m)) * u (x v) = 0) :
+      u'' x + (γ / x + δ / (x - 1) + ε / (x - 1 / m)) * u' x +
+        (α * β * x - q) / (x * (x - 1) * (x - 1 / m)) * u x = 0) :
+    let x : ℝ → ℝ := jacobiSnSq m
+    let x' : ℝ → ℝ := jacobiSnSqDeriv m
     let ε : ℝ := α + β - γ - δ + 1
     let f : ℝ → ℝ := fun r =>
       (x r) ^ ((γ - 1 / 2) / 2) * (1 - x r) ^ ((δ - 1 / 2) / 2) * (1 - m * x r) ^ ((ε - 1 / 2) / 2)
@@ -232,19 +232,17 @@ theorem darboux_heun_sn2_ode_pullback
   sorry
 
 theorem darboux_lame_ode_pullback
-    {m q ν v : ℝ} {x x' u u' u'' : ℝ → ℝ}
-    (hm : 0 < m) (hx0 : 0 < x v) (hx1 : x v < 1) (hxm : m * x v < 1)
-    (hx_d : HasDerivAt x (x' v) v)
-    (hx'_d : HasDerivAt x' (2 * (1 - 2 * (1 + m) * x v + 3 * m * (x v) ^ 2)) v)
-    (hx_ell : (x' v) ^ 2 = 4 * x v * (1 - x v) * (1 - m * x v))
-    (hu_d : HasDerivAt u (u' (x v)) (x v))
-    (hu'_d : HasDerivAt u' (u'' (x v)) (x v))
+    {m q ν v : ℝ} {u u' u'' : ℝ → ℝ}
+    (hm0 : 0 < m) (hm1 : m < 1) (hv : v ∈ Set.Ioo 0 (ellipticK m))
+    (hu_d : HasDerivAt u (u' (jacobiSnSq m v)) (jacobiSnSq m v))
+    (hu'_d : HasDerivAt u' (u'' (jacobiSnSq m v)) (jacobiSnSq m v))
     (hode :
-      u'' (x v) + ((1 / 2) / x v + (1 / 2) / (x v - 1) + (1 / 2) / (x v - 1 / m)) * u' (x v) +
-        ((-ν / 2) * ((ν + 1) / 2) * x v - q) / (x v * (x v - 1) * (x v - 1 / m)) * u (x v) = 0) :
-    HasDerivAt (fun r => u (x r)) (x' v * u' (x v)) v ∧
-      HasDerivAt (fun r => x' r * u' (x r))
-        (-((-4 * m * q) - ν * (ν + 1) * m * x v) * u (x v)) v := by
+      let x := jacobiSnSq m v
+      u'' x + ((1 / 2) / x + (1 / 2) / (x - 1) + (1 / 2) / (x - 1 / m)) * u' x +
+        ((-ν / 2) * ((ν + 1) / 2) * x - q) / (x * (x - 1) * (x - 1 / m)) * u x = 0) :
+    HasDerivAt (fun r => u (jacobiSnSq m r)) (jacobiSnSqDeriv m v * u' (jacobiSnSq m v)) v ∧
+      HasDerivAt (fun r => jacobiSnSqDeriv m r * u' (jacobiSnSq m r))
+        (-((-4 * m * q) - ν * (ν + 1) * m * jacobiSnSq m v) * u (jacobiSnSq m v)) v := by
   sorry
 
 end SplitDualSoninPolya

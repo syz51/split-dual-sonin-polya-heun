@@ -6,6 +6,7 @@ SPDX-License-Identifier: MIT
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Data.Matrix.Basic
@@ -222,6 +223,7 @@ theorem matrix_schrodinger_jost_envelope_bound_c2
     (hVatt_neg : ∀ s ∈ Set.Ici x₀, (-(Vatt s)).PosSemidef)
     (hVatt'_ge : ∀ s ∈ Set.Ici x₀, (Vatt' s).PosSemidef)
     (hVatt_d : ∀ s ∈ Set.Ici x₀, ∀ i j, HasDerivAt (fun u => Vatt u i j) (Vatt' s i j) s)
+    (hVatt_lim : ∀ i j : n, Tendsto (fun s : ℝ => Vatt s i j) atTop (𝓝 0))
     (hφ_lt : ∀ s ∈ Set.Ici x₀, φ s < k ^ 2)
     (hφ'_le : ∀ s ∈ Set.Ici x₀, φ' s ≤ 0)
     (hφ_d : ∀ s ∈ Set.Ici x₀, HasDerivAt φ (φ' s) s)
@@ -230,32 +232,34 @@ theorem matrix_schrodinger_jost_envelope_bound_c2
     (hw'_d : ∀ s ∈ Set.Ici x₀, ∀ i,
       HasDerivAt (fun u => w' u i)
         ((-(((k ^ 2) • (1 : Matrix n n ℂ) - Vatt s - φ s • B) *ᵥ w s)) i) s)
-    (hjost : Tendsto
-      (fun s => sdspQuadFormRe 1 (w s) +
-        sdspQuadFormRe ((k ^ 2) • (1 : Matrix n n ℂ) - Vatt s - φ s • B)⁻¹ (w' s))
-      atTop (𝓝 (2 * sdspQuadFormRe 1 v))) :
+    (hw_jost : ∀ i : n, Tendsto (fun s : ℝ =>
+      w s i - Complex.exp (Complex.I * (k : ℂ) * (s : ℂ)) * v i) atTop (𝓝 0))
+    (hw'_jost : ∀ i : n, Tendsto (fun s : ℝ =>
+      w' s i - Complex.I * (k : ℂ) * Complex.exp (Complex.I * (k : ℂ) * (s : ℂ)) * v i)
+      atTop (𝓝 0)) :
     sdspQuadFormRe 1 (w x) ≤ 2 / (1 - φ x / k ^ 2) * sdspQuadFormRe 1 v := by
   sorry
 
 theorem matrix_schrodinger_jost_det_bound_c2
     {Vatt Vatt' Vrep Vrep' : ℝ → Matrix n n ℂ} {w w' : ℝ → n → ℂ} {v : n → ℂ} {k x₀ x : ℝ}
-    (_hk : 0 < k) (hx : x₀ ≤ x)
+    (hk : 0 < k) (hx : x₀ ≤ x)
     (hVatt_neg : ∀ s ∈ Set.Ici x₀, (-(Vatt s)).PosSemidef)
     (hVatt'_ge : ∀ s ∈ Set.Ici x₀, (Vatt' s).PosSemidef)
     (hVrep'_le : ∀ s ∈ Set.Ici x₀, (-(Vrep' s)).PosSemidef)
     (hGrep_pd : ∀ s ∈ Set.Ici x₀, ((k ^ 2) • (1 : Matrix n n ℂ) - Vrep s).PosDef)
     (hVatt_d : ∀ s ∈ Set.Ici x₀, ∀ i j, HasDerivAt (fun u => Vatt u i j) (Vatt' s i j) s)
     (hVrep_d : ∀ s ∈ Set.Ici x₀, ∀ i j, HasDerivAt (fun u => Vrep u i j) (Vrep' s i j) s)
-    (hdet_lim : Tendsto (fun s => (((k ^ 2) • (1 : Matrix n n ℂ) - Vrep s).det).re)
-      atTop (𝓝 (k ^ (2 * Fintype.card n))))
+    (hVatt_lim : ∀ i j : n, Tendsto (fun s : ℝ => Vatt s i j) atTop (𝓝 0))
+    (hVrep_lim : ∀ i j : n, Tendsto (fun s : ℝ => Vrep s i j) atTop (𝓝 0))
     (hw_d : ∀ s ∈ Set.Ici x₀, ∀ i, HasDerivAt (fun u => w u i) (w' s i) s)
     (hw'_d : ∀ s ∈ Set.Ici x₀, ∀ i,
       HasDerivAt (fun u => w' u i)
         ((-(((k ^ 2) • (1 : Matrix n n ℂ) - Vatt s - Vrep s) *ᵥ w s)) i) s)
-    (hjost : Tendsto
-      (fun s => sdspQuadFormRe 1 (w s) +
-        sdspQuadFormRe ((k ^ 2) • (1 : Matrix n n ℂ) - Vatt s - Vrep s)⁻¹ (w' s))
-      atTop (𝓝 (2 * sdspQuadFormRe 1 v))) :
+    (hw_jost : ∀ i : n, Tendsto (fun s : ℝ =>
+      w s i - Complex.exp (Complex.I * (k : ℂ) * (s : ℂ)) * v i) atTop (𝓝 0))
+    (hw'_jost : ∀ i : n, Tendsto (fun s : ℝ =>
+      w' s i - Complex.I * (k : ℂ) * Complex.exp (Complex.I * (k : ℂ) * (s : ℂ)) * v i)
+      atTop (𝓝 0)) :
     sdspQuadFormRe 1 (w x) ≤
       2 * k ^ (2 * Fintype.card n) / ((((k ^ 2) • (1 : Matrix n n ℂ) - Vrep x).det).re) *
         sdspQuadFormRe 1 v := by

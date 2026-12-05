@@ -41,7 +41,7 @@ namespace SplitDualSoninPolya
 Under the sharp phase condition `Φ θ ≤ θ g θ - (1/3) θ^2 g' θ` and `θ g^2 + 2 g g' ≤ 0`,
 direct Sturm–Wronskian comparison of `w_sharp(θ) = √(sinh θ) I₀(Φ θ)` against
 `u(θ) = √(sinh θ) ψ(cosh θ)` proves `besselI0 (Φ θ) ≤ ψ (Real.cosh θ)` for all `θ ∈ (0, θs]`. -/
-theorem gamow_langer_sharp_I0_c2
+private theorem gamow_langer_sharp_I0_of_antideriv
     {R Φ g g' ψ ψ' ψ'' : ℝ → ℝ} {θs : ℝ}
     (hθs : 0 < θs)
     (hg_pos : ∀ θ ∈ Ioc 0 θs, 0 < g θ)
@@ -171,6 +171,146 @@ theorem gamow_langer_sharp_I0_c2
   have hle := (hcomp θ hθ).2.2
   dsimp only [w, u] at hle
   exact le_of_mul_le_mul_left hle (Real.sqrt_pos.mpr (sinh_pos_of_pos_p1 hθ.1))
+
+/-- **Theorem 10(2) (Sharp Unweighted `I₀(Φ)` Gamow Lower Bound with Literal `intervalIntegral`):**
+Directly on the genuine Lebesgue interval integral `Φ(θ) = ∫ s in 0..θ, g s`, proves
+`besselI0 (∫ s in 0..θ, g s) ≤ ψ (Real.cosh θ)` for all `θ ∈ (0, θs]`. -/
+theorem gamow_langer_sharp_I0_c2
+    {R g g' ψ ψ' ψ'' : ℝ → ℝ} {θs : ℝ}
+    (hθs : 0 < θs)
+    (hg_pos : ∀ θ ∈ Ioc 0 θs, 0 < g θ)
+    (hg'_le : ∀ θ ∈ Ioc 0 θs, g' θ ≤ 0)
+    (hR_eq : ∀ θ ∈ Ioc 0 θs, R (Real.cosh θ) = g θ ^ 2)
+    (hg_d : ∀ θ ∈ Ioc 0 θs, HasDerivAt g (g' θ) θ)
+    (hΦ_sharp : ∀ θ ∈ Ioc 0 θs,
+      (∫ s in (0 : ℝ)..θ, g s) ≤ θ * g θ - (1 / 3) * θ ^ 2 * g' θ)
+    (hK : ∀ θ ∈ Ioc 0 θs, θ * g θ ^ 2 + 2 * g θ * g' θ ≤ 0)
+    (hg_lim0 : ∃ g0 : ℝ, Tendsto g (𝓝[>] 0) (𝓝 g0))
+    (hψ1 : ψ 1 = 1)
+    (hψ_cont0 : Tendsto (fun θ => ψ (Real.cosh θ)) (𝓝[>] 0) (𝓝 (ψ 1)))
+    (hψ'_cont0 : Tendsto (fun θ => ψ' (Real.cosh θ)) (𝓝[>] 0) (𝓝 (ψ' 1)))
+    (hψ_pos : ∀ θ ∈ Ioc 0 θs, 0 < ψ (Real.cosh θ))
+    (hψ_d : ∀ θ ∈ Ioc 0 θs, HasDerivAt ψ (ψ' (Real.cosh θ)) (Real.cosh θ))
+    (hψ'_d : ∀ θ ∈ Ioc 0 θs, HasDerivAt ψ' (ψ'' (Real.cosh θ)) (Real.cosh θ))
+    (hode : ∀ θ ∈ Ioc 0 θs,
+      ((Real.cosh θ) ^ 2 - 1) * ψ'' (Real.cosh θ) + 2 * Real.cosh θ * ψ' (Real.cosh θ) -
+        R (Real.cosh θ) * ψ (Real.cosh θ) = 0) :
+    ∀ θ ∈ Ioc 0 θs, besselI0 (∫ s in (0 : ℝ)..θ, g s) ≤ ψ (Real.cosh θ) := by
+  obtain ⟨g0, hg0⟩ := hg_lim0
+  let gext : ℝ → ℝ := fun s => if s ≤ 0 then g0 else g (min s θs)
+  have hgext_eq_Ioc : ∀ s ∈ Ioc 0 θs, gext s = g s := fun s hs => by
+    simp [gext, not_le.mpr hs.1, min_eq_left hs.2]
+  have hgext_cont : Continuous gext := by
+    rw [continuous_iff_continuousAt]
+    intro s
+    rcases lt_trichotomy s 0 with hs_neg | rfl | hs_pos
+    · have hev : gext =ᶠ[𝓝 s] fun _ => g0 := by
+        filter_upwards [Iio_mem_nhds hs_neg] with u (hu : u < 0)
+        simp [gext, le_of_lt hu]
+      exact continuousAt_const.congr hev.symm
+    · rw [Metric.continuousAt_iff]
+      intro ε hε
+      have hmem : {u : ℝ | dist (g u) g0 < ε} ∈ 𝓝[>] (0 : ℝ) :=
+        hg0 (Metric.ball_mem_nhds g0 hε)
+      rw [Metric.mem_nhdsWithin_iff] at hmem
+      obtain ⟨δ, hδ, hsub⟩ := hmem
+      refine ⟨min δ θs, lt_min hδ hθs, fun u hu => ?_⟩
+      rw [show gext 0 = g0 by simp [gext]]
+      by_cases hu0 : u ≤ 0
+      · simp [gext, hu0, hε]
+      · have hu0' : 0 < u := lt_of_not_ge hu0
+        have hu_lt_δ : u < δ := by
+          have := lt_of_lt_of_le hu (min_le_left _ _)
+          rw [Real.dist_eq, sub_zero, abs_of_pos hu0'] at this; exact this
+        have hu_lt_θs : u < θs := by
+          have := lt_of_lt_of_le hu (min_le_right _ _)
+          rw [Real.dist_eq, sub_zero, abs_of_pos hu0'] at this; exact this
+        rw [hgext_eq_Ioc u ⟨hu0', le_of_lt hu_lt_θs⟩]
+        exact hsub ⟨by rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hu0']; exact hu_lt_δ, hu0'⟩
+    · rcases lt_trichotomy s θs with hs_lt | hs_eq | hs_gt
+      · have hev : gext =ᶠ[𝓝 s] g := by
+          filter_upwards [Ioo_mem_nhds hs_pos hs_lt] with u hu
+          exact hgext_eq_Ioc u ⟨hu.1, le_of_lt hu.2⟩
+        exact (hg_d s ⟨hs_pos, le_of_lt hs_lt⟩).continuousAt.congr hev.symm
+      · subst hs_eq
+        rw [Metric.continuousAt_iff]
+        intro ε hε
+        have hc := Metric.continuousAt_iff.mp (hg_d s ⟨hθs, le_rfl⟩).continuousAt ε hε
+        obtain ⟨δ, hδ, hsub⟩ := hc
+        refine ⟨min δ s, lt_min hδ hθs, fun u hu => ?_⟩
+        rw [hgext_eq_Ioc s ⟨hθs, le_rfl⟩]
+        have hu_pos : 0 < u := by
+          have := lt_of_lt_of_le hu (min_le_right _ _)
+          rw [Real.dist_eq] at this
+          linarith [(abs_lt.mp this).1]
+        by_cases hu_le : u ≤ s
+        · rw [hgext_eq_Ioc u ⟨hu_pos, hu_le⟩]
+          exact hsub (lt_of_lt_of_le hu (min_le_left _ _))
+        · have hu_gt : s < u := lt_of_not_ge hu_le
+          have hge : gext u = g s := by
+            simp [gext, not_le.mpr hu_pos, min_eq_right (le_of_lt hu_gt)]
+          rw [hge, dist_self]
+          exact hε
+      · have hev : gext =ᶠ[𝓝 s] fun _ => g θs := by
+          filter_upwards [Ioi_mem_nhds hs_gt] with u (hu : θs < u)
+          simp [gext, not_le.mpr (lt_trans hθs hu), min_eq_right (le_of_lt hu)]
+        exact continuousAt_const.congr hev.symm
+  let Φ : ℝ → ℝ := fun θ => ∫ s in (0 : ℝ)..θ, gext s
+  have hΦ_eq : ∀ θ ∈ Ioc 0 θs, Φ θ = ∫ s in (0 : ℝ)..θ, g s := by
+    intro θ hθ
+    dsimp only [Φ]
+    rw [intervalIntegral.integral_of_le (le_of_lt hθ.1), intervalIntegral.integral_of_le (le_of_lt hθ.1)]
+    exact MeasureTheory.setIntegral_congr_fun measurableSet_Ioc fun s hs =>
+      hgext_eq_Ioc s ⟨hs.1, le_trans hs.2 hθ.2⟩
+  have hΦ_d : ∀ θ ∈ Ioc 0 θs, HasDerivAt Φ (g θ) θ := by
+    intro θ hθ
+    have hd := intervalIntegral.integral_hasDerivAt_right
+      (hgext_cont.intervalIntegrable 0 θ)
+      (hgext_cont.stronglyMeasurableAtFilter _ _)
+      hgext_cont.continuousAt
+    rwa [hgext_eq_Ioc θ hθ] at hd
+  have hΦ0 : Tendsto Φ (𝓝[>] 0) (𝓝 0) := by
+    have hc : Continuous Φ :=
+      intervalIntegral.continuous_primitive (fun a b => hgext_cont.intervalIntegrable a b) 0
+    have h0 : Φ 0 = 0 := intervalIntegral.integral_same
+    simpa [h0] using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
+  have hΦ_pos : ∀ θ ∈ Ioc 0 θs, 0 < Φ θ := by
+    intro θ hθ
+    have hle : θ * g θ ≤ Φ θ := by
+      have hmono : MonotoneOn (fun x => Φ x - x * g θ) (Icc 0 θ) := by
+        refine monotoneOn_of_deriv_nonneg (convex_Icc 0 θ)
+          (((intervalIntegral.continuous_primitive (fun a b => hgext_cont.intervalIntegrable a b) 0).continuousOn).sub
+            (continuous_id.mul continuous_const).continuousOn)
+          (fun x hx => by
+            rw [interior_Icc] at hx
+            exact ((hΦ_d x ⟨hx.1, le_trans (le_of_lt hx.2) hθ.2⟩).fun_sub
+              ((hasDerivAt_id' x).mul_const (g θ))).differentiableAt.differentiableWithinAt)
+          (fun x hx => by
+            rw [interior_Icc] at hx
+            rw [((hΦ_d x ⟨hx.1, le_trans (le_of_lt hx.2) hθ.2⟩).fun_sub
+              ((hasDerivAt_id' x).mul_const (g θ))).deriv]
+            have hg_anti : AntitoneOn g (Icc x θ) :=
+              antitoneOn_of_deriv_nonpos (convex_Icc x θ)
+                (fun u hu => (hg_d u ⟨lt_of_lt_of_le hx.1 hu.1, le_trans hu.2 hθ.2⟩).continuousAt.continuousWithinAt)
+                (fun u hu => (hg_d u ⟨lt_of_lt_of_le hx.1 (interior_subset hu).1,
+                  le_trans (interior_subset hu).2 hθ.2⟩).differentiableAt.differentiableWithinAt)
+                (fun u hu => by
+                  rw [(hg_d u ⟨lt_of_lt_of_le hx.1 (interior_subset hu).1,
+                    le_trans (interior_subset hu).2 hθ.2⟩).deriv]
+                  exact hg'_le u ⟨lt_of_lt_of_le hx.1 (interior_subset hu).1,
+                    le_trans (interior_subset hu).2 hθ.2⟩)
+            have hge := hg_anti ⟨le_rfl, le_of_lt hx.2⟩ ⟨le_of_lt hx.2, le_rfl⟩ (le_of_lt hx.2)
+            linarith)
+      have h0 := hmono ⟨le_rfl, le_of_lt hθ.1⟩ ⟨le_of_lt hθ.1, le_rfl⟩ (le_of_lt hθ.1)
+      have hΦz : Φ 0 = 0 := intervalIntegral.integral_same
+      linarith
+    exact lt_of_lt_of_le (mul_pos hθ.1 (hg_pos θ hθ)) hle
+  have hres := gamow_langer_sharp_I0_of_antideriv hθs hg_pos hg'_le hR_eq hΦ0 hΦ_pos hΦ_d hg_d
+    (fun θ hθ => by rw [hΦ_eq θ hθ]; exact hΦ_sharp θ hθ) hK ⟨g0, hg0⟩
+    hψ1 hψ_cont0 hψ'_cont0 hψ_pos hψ_d hψ'_d hode
+  intro θ hθ
+  have h := hres θ hθ
+  rwa [hΦ_eq θ hθ] at h
 
 /-- Pure algebraic identity for `u'(θ)` in `slepian_phase_closed_form_bounds`. -/
 private lemma slepian_u_deriv_alg {ts ch sh sr : ℝ}
@@ -339,7 +479,7 @@ private lemma slepian_phase_upper {c ts θs : ℝ} {Φ : ℝ → ℝ}
 For `c > 0`, `t_* > 1`, `θ_* > 0` with `cosh θ_* = t_*`, and ANY continuous phase `Φ` on `[0, θ_*]`
 with `Φ(0) = 0` and `Φ'(θ) = c √(t_*^2 - cosh^2 θ)` on `(0, θ_*)`:
 `(π / 4) * c * √(t_*^2 - 1) * θ_* ≤ Φ(θ_*) ≤ (π / 2) * c * (t_*^2 - 1) / (√t_* + 1)`. -/
-theorem slepian_phase_closed_form_bounds {c ts θs : ℝ} {Φ : ℝ → ℝ}
+private theorem slepian_phase_closed_form_of_antideriv {c ts θs : ℝ} {Φ : ℝ → ℝ}
     (hc : 0 < c) (hts : 1 < ts) (hθs : 0 < θs) (hch : Real.cosh θs = ts)
     (hΦ0 : Φ 0 = 0) (hΦ_cont : ContinuousOn Φ (Icc 0 θs))
     (hΦ_d : ∀ θ ∈ Ioo 0 θs, HasDerivAt Φ (c * Real.sqrt (ts ^ 2 - (Real.cosh θ) ^ 2)) θ) :
@@ -430,16 +570,37 @@ theorem slepian_phase_closed_form_bounds {c ts θs : ℝ} {Φ : ℝ → ℝ}
     linarith
   · exact slepian_phase_upper hc hts hθs hch hΦ0 hΦ_cont hΦ_d
 
+/-- **Theorem 11 (Closed-Form Slepian Gamow Phase Bounds on Literal `intervalIntegral`):**
+For `c > 0`, `t_* > 1`, `θ_* > 0` with `cosh θ_* = t_*`, the genuine Lebesgue interval integral
+`∫ θ in 0..θ_*, c √(t_*^2 - cosh^2 θ)` satisfies:
+`(π / 4) * c * √(t_*^2 - 1) * θ_* ≤ ∫ θ in 0..θ_*, c √(t_*^2 - cosh^2 θ) ≤ (π / 2) * c * (t_*^2 - 1) / (√t_* + 1)`. -/
+theorem slepian_phase_closed_form_bounds {c ts θs : ℝ}
+    (hc : 0 < c) (hts : 1 < ts) (hθs : 0 < θs) (hch : Real.cosh θs = ts) :
+    (Real.pi / 4) * c * Real.sqrt (ts ^ 2 - 1) * θs ≤
+      (∫ θ in (0 : ℝ)..θs, c * Real.sqrt (ts ^ 2 - (Real.cosh θ) ^ 2)) ∧
+    (∫ θ in (0 : ℝ)..θs, c * Real.sqrt (ts ^ 2 - (Real.cosh θ) ^ 2)) ≤
+      (Real.pi / 2) * c * (ts ^ 2 - 1) / (Real.sqrt ts + 1) := by
+  let g : ℝ → ℝ := fun θ => c * Real.sqrt (ts ^ 2 - (Real.cosh θ) ^ 2)
+  have hg_cont : Continuous g :=
+    continuous_const.mul (Real.continuous_sqrt.comp (continuous_const.sub (Real.continuous_cosh.pow 2)))
+  exact slepian_phase_closed_form_of_antideriv hc hts hθs hch
+    (Φ := fun θ => ∫ x in (0 : ℝ)..θ, g x)
+    intervalIntegral.integral_same
+    (intervalIntegral.continuous_primitive (fun a b => hg_cont.intervalIntegrable a b) 0).continuousOn
+    (fun θ _ => intervalIntegral.integral_hasDerivAt_right
+      (hg_cont.intervalIntegrable 0 θ)
+      (hg_cont.stronglyMeasurableAtFilter _ _)
+      hg_cont.continuousAt)
+
 
 /-! ## Concrete Non-Vacuity Witness -/
 
-/-- **Witness (Closed-Form Slepian Phase Bounds on the Actual `intervalIntegral` at `c = 1, t_* = cosh 1`):**
-Directly instantiates `slepian_phase_closed_form_bounds` on the genuine Lebesgue interval integral
-`Φ(θ) = ∫ x in 0..θ, √(cosh²(1) - cosh²(x))`. -/
+/-- **Witness (Closed-Form Slepian Phase Bounds at `c = 1, t_* = cosh 1`):** -/
 example :
-    let Φ : ℝ → ℝ := fun θ => ∫ x in (0 : ℝ)..θ, 1 * Real.sqrt ((Real.cosh 1) ^ 2 - (Real.cosh x) ^ 2)
-    (Real.pi / 4) * 1 * Real.sqrt ((Real.cosh 1) ^ 2 - 1) * 1 ≤ Φ 1 ∧
-      Φ 1 ≤ (Real.pi / 2) * 1 * ((Real.cosh 1) ^ 2 - 1) / (Real.sqrt (Real.cosh 1) + 1) := by
+    (Real.pi / 4) * 1 * Real.sqrt ((Real.cosh 1) ^ 2 - 1) * 1 ≤
+      (∫ x in (0 : ℝ)..(1 : ℝ), 1 * Real.sqrt ((Real.cosh 1) ^ 2 - (Real.cosh x) ^ 2)) ∧
+    (∫ x in (0 : ℝ)..(1 : ℝ), 1 * Real.sqrt ((Real.cosh 1) ^ 2 - (Real.cosh x) ^ 2)) ≤
+      (Real.pi / 2) * 1 * ((Real.cosh 1) ^ 2 - 1) / (Real.sqrt (Real.cosh 1) + 1) := by
   have h1 : 1 < Real.cosh 1 := by
     have hch : Real.cosh 1 = (Real.exp 1 + Real.exp (-1)) / 2 := Real.cosh_eq 1
     have he : 1 < Real.exp 1 := Real.one_lt_exp_iff.mpr zero_lt_one
@@ -449,17 +610,6 @@ example :
     have hsq : 0 < (Real.exp 1 - 1) ^ 2 := sq_pos_of_pos (by linarith)
     field_simp [ne_of_gt hpos]
     nlinarith
-  let g : ℝ → ℝ := fun x => 1 * Real.sqrt ((Real.cosh 1) ^ 2 - (Real.cosh x) ^ 2)
-  have hg_cont : Continuous g :=
-    continuous_const.mul (Real.continuous_sqrt.comp (continuous_const.sub (Real.continuous_cosh.pow 2)))
-  exact slepian_phase_closed_form_bounds (c := 1) (ts := Real.cosh 1) (θs := 1)
-    (Φ := fun θ => ∫ x in (0 : ℝ)..θ, g x)
-    zero_lt_one h1 zero_lt_one rfl
-    intervalIntegral.integral_same
-    (intervalIntegral.continuous_primitive (fun a b => hg_cont.intervalIntegrable a b) 0).continuousOn
-    (fun θ _ => intervalIntegral.integral_hasDerivAt_right
-      (hg_cont.intervalIntegrable 0 θ)
-      (hg_cont.stronglyMeasurableAtFilter _ _)
-      hg_cont.continuousAt)
+  exact slepian_phase_closed_form_bounds zero_lt_one h1 zero_lt_one rfl
 
 end SplitDualSoninPolya

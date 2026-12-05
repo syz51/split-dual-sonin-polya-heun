@@ -16,6 +16,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
 import SplitDualSoninPolya.Core.GeneralHeunAndGamow
 import SplitDualSoninPolya.Foundations.BesselI0
@@ -314,7 +315,7 @@ For ANY `C²` Gamow solution `ψ` of `((t^2 - 1) ψ')' - R(t) ψ = 0` on `[1, co
 and WKB phases `Φ' = √R̃`, `Θ' = √(R̃ + 1/3)` (`Φ 0 = Θ 0 = 0`), every `θ ∈ (0, θs]` satisfies:
 1. Lower: `√(Φ θ / (√(R̃ 0) * sinh θ)) * I₀(Φ θ) ≤ ψ (cosh θ)`;
 2. Upper: `ψ (cosh θ) ≤ (R̃ θ + 1/3)^{-1/4} * √(Θ θ / sinh θ) * I₀(Θ θ)`. -/
-theorem gamow_langer_two_sided_c2
+private theorem gamow_langer_two_sided_of_antideriv
     {R Rtilde Rtilde' Rtilde'' Φ Θ ψ ψ' ψ'' : ℝ → ℝ} {θs : ℝ}
     (hθs : 0 < θs) (hR_eq : ∀ θ ∈ Icc 0 θs, Rtilde θ = R (Real.cosh θ))
     (hR_pos : ∀ θ ∈ Icc 0 θs, 0 < Rtilde θ)
@@ -662,6 +663,81 @@ theorem gamow_langer_two_sided_c2
       rw [Real.sqrt_div hΘ_nn]
       field_simp [ne_of_gt hsqsh_pos]
     linarith
+
+private lemma intervalIntegral_clamped_hasDerivAt {f : ℝ → ℝ} {θs : ℝ}
+    (hθs : 0 < θs) (hf : ContinuousOn f (Icc 0 θs)) :
+    ∃ Φ : ℝ → ℝ, Φ 0 = 0 ∧
+      (∀ θ ∈ Icc 0 θs, Φ θ = ∫ s in (0 : ℝ)..θ, f s) ∧
+      (∀ θ ∈ Icc 0 θs, HasDerivAt Φ (f θ) θ) := by
+  let clamp : ℝ → ℝ := fun s => max 0 (min s θs)
+  have hclamp_cont : Continuous clamp :=
+    continuous_const.max (continuous_id.min continuous_const)
+  have hclamp_mem : ∀ s : ℝ, clamp s ∈ Icc 0 θs := fun s =>
+    ⟨le_max_left _ _, max_le (le_of_lt hθs) (min_le_right _ _)⟩
+  have hclamp_id : ∀ s ∈ Icc 0 θs, clamp s = s := fun s hs => by
+    dsimp only [clamp]
+    rw [min_eq_left hs.2, max_eq_right hs.1]
+  let fext : ℝ → ℝ := fun s => f (clamp s)
+  have hfext_cont : Continuous fext := hf.comp_continuous hclamp_cont hclamp_mem
+  refine ⟨fun θ => ∫ s in (0 : ℝ)..θ, fext s, intervalIntegral.integral_same, ?_, ?_⟩
+  · intro θ hθ
+    refine intervalIntegral.integral_congr fun s hs => ?_
+    rw [Set.uIcc_of_le hθ.1] at hs
+    dsimp only [fext]
+    rw [hclamp_id s ⟨hs.1, le_trans hs.2 hθ.2⟩]
+  · intro θ hθ
+    have hd := intervalIntegral.integral_hasDerivAt_right
+      (hfext_cont.intervalIntegrable 0 θ)
+      (hfext_cont.stronglyMeasurableAtFilter _ _)
+      hfext_cont.continuousAt
+    dsimp only [fext] at hd
+    rwa [hclamp_id θ hθ] at hd
+
+/-- **Theorem 10(1) (End-to-End `C²` Two-Sided Shifted Langer–`I₀` Gamow Enclosure with Literal `intervalIntegral`):**
+For ANY `C²` Gamow solution `ψ` of `((t^2 - 1) ψ')' - R(t) ψ = 0` on `[1, cosh θs]` (`θs > 0`,
+`ψ 1 = 1`, `ψ > 0` on `(1, cosh θs]`) with positive decreasing concave `R̃(θ) = R(cosh θ)` on `[0, θs]`,
+letting `Φ(θ) = ∫ s in 0..θ, √(R̃ s)` and `Θ(θ) = ∫ s in 0..θ, √(R̃ s + 1/3)` be the genuine
+Lebesgue interval integrals, every `θ ∈ (0, θs]` satisfies:
+1. Lower: `√(Φ θ / (√(R̃ 0) * sinh θ)) * I₀(Φ θ) ≤ ψ (cosh θ)`;
+2. Upper: `ψ (cosh θ) ≤ (R̃ θ + 1/3)^{-1/4} * √(Θ θ / sinh θ) * I₀(Θ θ)`. -/
+theorem gamow_langer_two_sided_c2
+    {R Rtilde Rtilde' Rtilde'' ψ ψ' ψ'' : ℝ → ℝ} {θs : ℝ}
+    (hθs : 0 < θs) (hR_eq : ∀ θ ∈ Icc 0 θs, Rtilde θ = R (Real.cosh θ))
+    (hR_pos : ∀ θ ∈ Icc 0 θs, 0 < Rtilde θ)
+    (hR_d : ∀ θ ∈ Icc 0 θs, HasDerivAt Rtilde (Rtilde' θ) θ)
+    (hR'_d : ∀ θ ∈ Icc 0 θs, HasDerivAt Rtilde' (Rtilde'' θ) θ)
+    (hR'_le : ∀ θ ∈ Icc 0 θs, Rtilde' θ ≤ 0)
+    (hR''_le : ∀ θ ∈ Icc 0 θs, Rtilde'' θ ≤ 0)
+    (hψ1 : ψ 1 = 1)
+    (hψ_cont0 : Tendsto (fun θ => ψ (Real.cosh θ)) (𝓝[>] 0) (𝓝 (ψ 1)))
+    (hψ'_cont0 : Tendsto (fun θ => ψ' (Real.cosh θ)) (𝓝[>] 0) (𝓝 (ψ' 1)))
+    (hψ_pos : ∀ θ ∈ Ioc 0 θs, 0 < ψ (Real.cosh θ))
+    (hψ_d : ∀ θ ∈ Ioc 0 θs, HasDerivAt ψ (ψ' (Real.cosh θ)) (Real.cosh θ))
+    (hψ'_d : ∀ θ ∈ Ioc 0 θs, HasDerivAt ψ' (ψ'' (Real.cosh θ)) (Real.cosh θ))
+    (hode : ∀ θ ∈ Ioc 0 θs,
+      ((Real.cosh θ) ^ 2 - 1) * ψ'' (Real.cosh θ) + 2 * Real.cosh θ * ψ' (Real.cosh θ) -
+        R (Real.cosh θ) * ψ (Real.cosh θ) = 0) :
+    ∀ θ ∈ Ioc 0 θs,
+      let Φ : ℝ := ∫ s in (0 : ℝ)..θ, Real.sqrt (Rtilde s)
+      let Θ : ℝ := ∫ s in (0 : ℝ)..θ, Real.sqrt (Rtilde s + 1 / 3)
+      Real.sqrt (Φ / (Real.sqrt (Rtilde 0) * Real.sinh θ)) * besselI0 Φ ≤ ψ (Real.cosh θ) ∧
+      ψ (Real.cosh θ) ≤
+        lgAmp (fun x => Rtilde x + 1 / 3) θ * Real.sqrt (Θ / Real.sinh θ) * besselI0 Θ := by
+  have hR_cont : ContinuousOn Rtilde (Icc 0 θs) := fun θ hθ =>
+    (hR_d θ hθ).continuousAt.continuousWithinAt
+  have hsqR_cont : ContinuousOn (fun s => Real.sqrt (Rtilde s)) (Icc 0 θs) :=
+    Real.continuous_sqrt.comp_continuousOn hR_cont
+  have hsqS_cont : ContinuousOn (fun s => Real.sqrt (Rtilde s + 1 / 3)) (Icc 0 θs) :=
+    Real.continuous_sqrt.comp_continuousOn (hR_cont.add continuousOn_const)
+  obtain ⟨Φ, hΦ0, hΦ_eq, hΦ_d⟩ := intervalIntegral_clamped_hasDerivAt hθs hsqR_cont
+  obtain ⟨Θ, hΘ0, hΘ_eq, hΘ_d⟩ := intervalIntegral_clamped_hasDerivAt hθs hsqS_cont
+  have hmain := gamow_langer_two_sided_of_antideriv hθs hR_eq hR_pos hR_d hR'_d hR'_le hR''_le
+    hΦ0 hΦ_d hΘ0 hΘ_d hψ1 hψ_cont0 hψ'_cont0 hψ_pos hψ_d hψ'_d hode
+  intro θ hθ
+  have hθ_cc : θ ∈ Icc 0 θs := Ioc_subset_Icc_self hθ
+  have hres := hmain θ hθ
+  rw [hΦ_eq θ hθ_cc, hΘ_eq θ hθ_cc] at hres
+  exact hres
 
 /-! ## Concrete Non-Vacuity Witnesses -/
 

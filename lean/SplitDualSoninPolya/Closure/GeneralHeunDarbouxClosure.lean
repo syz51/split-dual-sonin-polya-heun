@@ -19,6 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Tactic
 import SplitDualSoninPolya.Core.GeneralHeunAndGamow
 import SplitDualSoninPolya.Foundations.VolterraGronwall
+import SplitDualSoninPolya.Foundations.JacobiElliptic
 import SplitDualSoninPolya.Closure.ScalarConfluentHeunClosure
 
 import SplitDualSoninPolya.Defs
@@ -427,7 +428,7 @@ For ANY `C²` curve `x : ℝ → ℝ` satisfying `(x'(v))^2 = 4 x(v) (1 - x(v)) 
 5-parameter General Heun ODE along `x`, the Darboux pullback
 `W(v) = x(v)^{(γ-1/2)/2} (1 - x(v))^{(δ-1/2)/2} (1 - m x(v))^{(ε-1/2)/2} u(x(v))`
 satisfies `W''(v) + (h_D + C₀ / x(v) + C₁ / (1 - x(v)) + C_a / (1 - m x(v)) + C_∞ x(v)) W(v) = 0`. -/
-theorem darboux_heun_sn2_ode_pullback
+private theorem darboux_heun_sn2_ode_pullback_general
     {m q α β γ δ v : ℝ} {x x' u u' u'' : ℝ → ℝ}
     (hm : 0 < m) (hx0 : 0 < x v) (hx1 : x v < 1) (hxm : m * x v < 1)
     (hx_d : HasDerivAt x (x' v) v)
@@ -533,7 +534,7 @@ theorem darboux_heun_sn2_ode_pullback
 /-- **Corollary 2.3c (Lamé Specialization `γ = δ = ε = 1/2` of Darboux–Heun Pullback):**
 At `γ = δ = 1/2`, `α = -ν / 2`, `β = (ν + 1) / 2` (`ε = 1/2`, `f ≡ 1`, `W = u ∘ x`), the singular
 poles `C₀ = C₁ = C_a = 0` vanish identically and `W''(v) + (h_L - ν (ν + 1) m x(v)) W(v) = 0`. -/
-theorem darboux_lame_ode_pullback
+private theorem darboux_lame_ode_pullback_general
     {m q ν v : ℝ} {x x' u u' u'' : ℝ → ℝ}
     (hm : 0 < m) (hx0 : 0 < x v) (hx1 : x v < 1) (hxm : m * x v < 1)
     (hx_d : HasDerivAt x (x' v) v)
@@ -548,7 +549,7 @@ theorem darboux_lame_ode_pullback
       HasDerivAt (fun r => x' r * u' (x r))
         (-((-4 * m * q) - ν * (ν + 1) * m * x v) * u (x v)) v := by
   have hε : (-ν / 2) + ((ν + 1) / 2) - 1 / 2 - 1 / 2 + 1 = (1 / 2 : ℝ) := by ring
-  have h := darboux_heun_sn2_ode_pullback (m := m) (q := q) (α := -ν / 2) (β := (ν + 1) / 2)
+  have h := darboux_heun_sn2_ode_pullback_general (m := m) (q := q) (α := -ν / 2) (β := (ν + 1) / 2)
     (γ := 1 / 2) (δ := 1 / 2) hm hx0 hx1 hxm hx_d hx'_d hx_ell hu_d hu'_d (by rwa [hε])
   have hf1 : ∀ r : ℝ, (x r) ^ (((1 / 2 : ℝ) - 1 / 2) / 2) *
       (1 - x r) ^ (((1 / 2 : ℝ) - 1 / 2) / 2) *
@@ -578,7 +579,74 @@ theorem darboux_lame_ode_pullback
   rw [hf1 v, hε]
   ring
 
-/-! ## Concrete Non-Vacuity Witness -/
+/-- **Proposition 7(2a) (Darboux–Heun Pullback on Genuine Pure-Mathlib `sn²(v | m)`):**
+For ANY `m ∈ (0, 1)`, `v ∈ (0, K(m))`, and ANY `C²` solution `u` of Maier's 5-parameter General
+Heun ODE at `x(v) = jacobiSnSq m v = sn²(v | m)`, the Darboux pullback
+`W(v) = x^{(γ-1/2)/2} (1 - x)^{(δ-1/2)/2} (1 - m x)^{(ε-1/2)/2} u(x)` solves the four-kernel
+Darboux–Heun equation `W'' + (h_D + C₀/x + C₁/(1-x) + C_a/(1-mx) + C_∞ x) W = 0`. -/
+theorem darboux_heun_sn2_ode_pullback
+    {m q α β γ δ v : ℝ} {u u' u'' : ℝ → ℝ}
+    (hm0 : 0 < m) (hm1 : m < 1) (hv : v ∈ Set.Ioo 0 (ellipticK m))
+    (hu_d : HasDerivAt u (u' (jacobiSnSq m v)) (jacobiSnSq m v))
+    (hu'_d : HasDerivAt u' (u'' (jacobiSnSq m v)) (jacobiSnSq m v))
+    (hode :
+      let x := jacobiSnSq m v
+      let ε : ℝ := α + β - γ - δ + 1
+      u'' x + (γ / x + δ / (x - 1) + ε / (x - 1 / m)) * u' x +
+        (α * β * x - q) / (x * (x - 1) * (x - 1 / m)) * u x = 0) :
+    let x : ℝ → ℝ := jacobiSnSq m
+    let x' : ℝ → ℝ := jacobiSnSqDeriv m
+    let ε : ℝ := α + β - γ - δ + 1
+    let f : ℝ → ℝ := fun r =>
+      (x r) ^ ((γ - 1 / 2) / 2) * (1 - x r) ^ ((δ - 1 / 2) / 2) * (1 - m * x r) ^ ((ε - 1 / 2) / 2)
+    let L : ℝ → ℝ := fun r =>
+      (γ - 1 / 2) / (2 * x r) + (δ - 1 / 2) / (2 * (x r - 1)) + (ε - 1 / 2) * m / (2 * (m * x r - 1))
+    let W : ℝ → ℝ := fun r => f r * u (x r)
+    let W' : ℝ → ℝ := fun r => f r * x' r * (L r * u (x r) + u' (x r))
+    let C0 : ℝ := 1 / 4 - (γ - 1) ^ 2
+    let C1 : ℝ := (1 - m) * (1 / 4 - (δ - 1) ^ 2)
+    let Ca : ℝ := -(1 - m) * (1 / 4 - (ε - 1) ^ 2)
+    let Cinf : ℝ := m * (1 / 4 - (α - β) ^ 2)
+    let hD : ℝ := -(4 * δ ^ 2 * m - 4 * δ ^ 2 - 8 * δ * γ - 8 * δ * m + 8 * δ -
+        4 * ε ^ 2 * m + 4 * ε ^ 2 - 8 * ε * γ * m + 8 * ε * m - 8 * ε -
+        4 * γ ^ 2 * m - 4 * γ ^ 2 + 8 * γ * m + 8 * γ + 16 * m * q - m - 1) / 4
+    HasDerivAt W (W' v) v ∧
+      HasDerivAt W' (-(hD + C0 / x v + C1 / (1 - x v) + Ca / (1 - m * x v) + Cinf * x v) * W v) v := by
+  obtain ⟨hx0, hx1, hxm, hx_d, hx'_d, hx_ell⟩ := jacobiSnSq_bounds_and_ode hm0 hm1 hv
+  exact darboux_heun_sn2_ode_pullback_general hm0 hx0 hx1 hxm hx_d hx'_d hx_ell hu_d hu'_d hode
+
+/-- **Proposition 7(2b) (Exact Lamé Specialization on Genuine Pure-Mathlib `sn²(v | m)`):**
+For ANY `m ∈ (0, 1)`, `v ∈ (0, K(m))`, and ANY `C²` solution `u` of the Lamé-Heun ODE at
+`x(v) = jacobiSnSq m v = sn²(v | m)`, `W(v) = u(sn²(v | m))` solves Lamé's equation
+`W''(v) + (-4 m q - ν (ν + 1) m sn²(v | m)) W(v) = 0`. -/
+theorem darboux_lame_ode_pullback
+    {m q ν v : ℝ} {u u' u'' : ℝ → ℝ}
+    (hm0 : 0 < m) (hm1 : m < 1) (hv : v ∈ Set.Ioo 0 (ellipticK m))
+    (hu_d : HasDerivAt u (u' (jacobiSnSq m v)) (jacobiSnSq m v))
+    (hu'_d : HasDerivAt u' (u'' (jacobiSnSq m v)) (jacobiSnSq m v))
+    (hode :
+      let x := jacobiSnSq m v
+      u'' x + ((1 / 2) / x + (1 / 2) / (x - 1) + (1 / 2) / (x - 1 / m)) * u' x +
+        ((-ν / 2) * ((ν + 1) / 2) * x - q) / (x * (x - 1) * (x - 1 / m)) * u x = 0) :
+    HasDerivAt (fun r => u (jacobiSnSq m r)) (jacobiSnSqDeriv m v * u' (jacobiSnSq m v)) v ∧
+      HasDerivAt (fun r => jacobiSnSqDeriv m r * u' (jacobiSnSq m r))
+        (-((-4 * m * q) - ν * (ν + 1) * m * jacobiSnSq m v) * u (jacobiSnSq m v)) v := by
+  obtain ⟨hx0, hx1, hxm, hx_d, hx'_d, hx_ell⟩ := jacobiSnSq_bounds_and_ode hm0 hm1 hv
+  exact darboux_lame_ode_pullback_general hm0 hx0 hx1 hxm hx_d hx'_d hx_ell hu_d hu'_d hode
+
+/-! ## Concrete Non-Vacuity Witnesses -/
+
+/-- **Witness 2 (Genuine Nonzero Lamé Constant Solution `u ≡ 1`, `ν = 0, q = 0` on `sn²(v | 1/2)`):** -/
+example :
+    let v := ellipticK (1 / 2) / 2
+    HasDerivAt (fun _ : ℝ => (1 : ℝ)) (jacobiSnSqDeriv (1 / 2) v * 0) v ∧
+      HasDerivAt (fun r : ℝ => jacobiSnSqDeriv (1 / 2) r * 0)
+        (-((-4 * (1 / 2 : ℝ) * 0) - 0 * (0 + 1) * (1 / 2) * jacobiSnSq (1 / 2) v) * 1) v := by
+  have hK : 0 < ellipticK (1 / 2) := ellipticK_pos (by norm_num) (by norm_num)
+  exact darboux_lame_ode_pullback (m := 1 / 2) (q := 0) (ν := 0) (v := ellipticK (1 / 2) / 2)
+    (u := fun _ => 1) (u' := fun _ => 0) (u'' := fun _ => 0)
+    (by norm_num) (by norm_num) ⟨by linarith, by linarith⟩
+    (hasDerivAt_const _ 1) (hasDerivAt_const _ 0) (by norm_num)
 
 /-- **Witness (Whittaker–Hill `C²` Bound at `a = 30, b = 2, c = 2` on `[0, π / 2]`):**
 Verifies `whittaker_hill_sdsp_bound_c2` cleanly on the trivial solution `w ≡ 0` with `Λ = 14 > 0`. -/

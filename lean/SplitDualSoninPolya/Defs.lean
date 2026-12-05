@@ -10,8 +10,10 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Matrix.Block
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Tactic
 
 /-!
@@ -150,6 +152,31 @@ def SolvesGeneralHeunODE (a q apb μ γ δ x₀ : ℝ) (u : ℝ → ℝ) : Prop 
       derivWithin (derivWithin u (Set.Ici x₀)) (Set.Ici x₀) x +
         (γ / x + δ / (x - 1) + ε / (x - a)) * derivWithin u (Set.Ici x₀) x +
         (ab * x - q) / (x * (x - 1) * (x - a)) * u x = 0
+
+/-- Incomplete elliptic integral of the first kind `F(φ | m) = ∫_0^φ (1 - m sin² α)^{-1/2} dα`. -/
+noncomputable def ellipticF (m φ : ℝ) : ℝ :=
+  ∫ α in (0 : ℝ)..φ, (Real.sqrt (1 - m * (Real.sin α) ^ 2))⁻¹
+
+/-- Complete elliptic integral of the first kind `K(m) = F(π / 2 | m)`. -/
+noncomputable def ellipticK (m : ℝ) : ℝ :=
+  ellipticF m (Real.pi / 2)
+
+/-- Jacobi amplitude function `am(v | m)`, the global real inverse of `φ ↦ F(φ | m)` for `m ∈ (0, 1)`. -/
+noncomputable def jacobiAm (m : ℝ) : ℝ → ℝ :=
+  Function.invFun (ellipticF m)
+
+/-- Jacobi elliptic sine `sn(v | m) = sin(am(v | m))`. -/
+noncomputable def jacobiSn (m v : ℝ) : ℝ :=
+  Real.sin (jacobiAm m v)
+
+/-- Squared Jacobi elliptic sine `sn²(v | m) = sin²(am(v | m))`. -/
+noncomputable def jacobiSnSq (m v : ℝ) : ℝ :=
+  (jacobiSn m v) ^ 2
+
+/-- Analytic derivative `(sn²)'(v | m) = 2 sin(am) cos(am) √(1 - m sin²(am))`. -/
+noncomputable def jacobiSnSqDeriv (m v : ℝ) : ℝ :=
+  2 * Real.sin (jacobiAm m v) * Real.cos (jacobiAm m v) *
+    Real.sqrt (1 - m * (Real.sin (jacobiAm m v)) ^ 2)
 
 /-! ## 4. Hyperbolic Split-DSP, Modified Bessel `I₀` & Shifted Langer–`I₀` Gamow Envelopes -/
 

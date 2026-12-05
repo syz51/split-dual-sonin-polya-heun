@@ -67,7 +67,7 @@ We introduce a unified, integral-free, Gronwall-free \emph{Split-Potential Dual 
 First, for any scalar split $P = P_- + P_+$ with $P_-' \le 0 \le P_+'$ and $P_- \ge \Lambda$, the ratio functional $\mathcal{M}_{t_0}(t) = \frac{P_+(t_0)+\Lambda}{P_+(t)+\Lambda}(P(t)w(t)^2 + w'(t)^2)$ is nonincreasing.
 Applied to the four-parameter Confluent Heun equation $((t^2-1)\psi')' + (c^2 t^2 + \gamma t - \chi + \kappa/t^2)\psi = 0$ on $[1,\infty)$, a two-stage Stage-1/Stage-2 energy stitch yields universal pointwise exterior decay $O((t^2-1)^{-1/2})$ for all $\Delta = Q(1) \ge 0$, universal turning-point ceilings $2/\sqrt{\sigma c}$ (simple turning point, $\sigma > 0$) and $3 c^{-1/3}$ (double coalescing turning point, $\sigma = 0$), a sharp $\Delta < 0$ strict-increase obstruction, and a four-family unification covering one-dimensional prolate spheroidal wave functions (PSWFs, with explicit uniform constant $2.116/t$ for $c \ge 2, t \ge 2$, alongside an independent elementary Liouville--Green bound $2(1 + \frac{2}{3c})\exp(\frac{25}{243c})/t$), $d$-dimensional ball Slepian GPSWFs, Clifford PSWFs, and two-center Coulomb $H_2^+$ wave functions.
 
-Second, we extend Split-DSP to asymmetric Jacobi GPSWFs (resolving the exact $\alpha \ge -\frac{1}{2}$ boundary and proving the $\alpha < -\frac{1}{2}$ obstruction), rescue the five-parameter General Heun equation on $[x_0,\infty)$ ($x_0 > a > 1$) via the logarithmic Liouville--Euler pullback $s = \log x$ (with a sharp inter-singularity obstruction on $(1,a)$ for $\varepsilon \notin [0,2]$), and obtain explicit envelopes for Whittaker--Hill and elliptic Darboux--Heun / Lam{\'e} equations via the defining $\operatorname{sn}^2$ ODE.
+Second, we extend Split-DSP to asymmetric Jacobi GPSWFs (resolving the exact $\alpha \ge -\frac{1}{2}$ boundary and proving the $\alpha < -\frac{1}{2}$ obstruction), rescue the five-parameter General Heun equation on $[x_0,\infty)$ ($x_0 > a > 1$) via the logarithmic Liouville--Euler pullback $s = \log x$ (with a sharp inter-singularity obstruction on $(1,a)$ for $\varepsilon \notin [0,2]$), and obtain explicit envelopes for Whittaker--Hill and elliptic Darboux--Heun / Lam{\'e} equations via the real Jacobi elliptic function $\operatorname{sn}^2(v \mid m)$.
 
 Third, inside classically forbidden tunneling zones $Q = -R < 0$, we establish two-sided Hyperbolic Split-DSP inequalities, a constant-cap Airy/linear Sturm--Wronskian bridge across turning points, a two-sided Shifted Langer--$I_0$ Gamow enclosure bracketing $\psi(\cosh\theta)$ between scaled $I_0(\Phi(\theta))$ and $I_0(\Theta(\theta))$ envelopes, a sharp unweighted lower bound $I_0(\Phi(\theta)) \le \psi(\cosh\theta)$, and closed-form Slepian tunneling phase bounds $\frac{\pi}{4} c\sqrt{t_*^2-1}\,\theta_* \le \Phi(\theta_*) \le \frac{\pi}{2} c\frac{t_*^2-1}{\sqrt{t_*}+1}$.
 
@@ -350,7 +350,7 @@ Let $1 < a < x_0$, $\mu > 0$, and let $u \in C^2([x_0, \infty))$ solve~\eqref{eq
 
 Split-DSP also handles periodic and elliptic potentials directly on finite intervals.
 For Whittaker--Hill $w'' + (a + b\cos(2v) + c\cos(4v))w = 0$ on $[0, \pi/2]$ with $b, c \ge 0$, writing $\cos(4v) = 2\cos^2(2v) - 1$ splits the potential via the strictly increasing compensation term $4c\cos(2v)$ into $P_-(v) = a + (b+4c)\cos(2v) + c(2\cos^2(2v)-1)$ (nonincreasing on $[0,\pi/2]$) and $P_+(v) = -4c\cos(2v)$ (nondecreasing on $[0,\pi/2]$) with floor $\Lambda = a - b - 3c$, so $P_+(0) + \Lambda = a - b - 7c$.
-Similarly, for the Darboux--Heun equation with parameter $m = 1/a \in (0, 1)$, pulling back along any solution $x(v) \in (0, 1)$ of the defining Jacobi elliptic ODE $(x')^2 = 4x(1-x)(1-mx)$ (i.e., $x(v) = \operatorname{sn}^2(v, m)$) transforms the General Heun equation into a four-kernel Darboux potential whose specialization $\gamma = \delta = \varepsilon = \frac{1}{2}$, $\alpha = -\frac{\nu}{2}$, $\beta = \frac{\nu+1}{2}$ collapses to the classical Lam{\'e} equation $W'' + (-4mq - \nu(\nu+1)m x(v))W = 0$~\cite{Ronveaux1995,Idiong2026}.
+Similarly, for the Darboux--Heun equation with parameter $m = 1/a \in (0, 1)$, we construct the real Jacobi elliptic function $x(v) = \operatorname{sn}^2(v \mid m) := \sin^2(\operatorname{am}(v \mid m))$ on $(0, K(m))$ directly in Mathlib as the global inverse of the incomplete elliptic integral $F(\phi \mid m) = \int_0^\phi (1 - m\sin^2\alpha)^{-1/2}\,d\alpha$ (\code{Foundations/JacobiElliptic.lean}), proving $(x')^2 = 4x(1-x)(1-mx)$ and $x'' = 2(1 - 2(1+m)x + 3mx^2)$; pulling back the General Heun equation along $x(v) = \operatorname{sn}^2(v \mid m)$ yields a four-kernel Darboux potential whose specialization $\gamma = \delta = \varepsilon = \frac{1}{2}$, $\alpha = -\frac{\nu}{2}$, $\beta = \frac{\nu+1}{2}$ collapses to the classical Lam{\'e} equation $W'' + (-4mq - \nu(\nu+1)m x(v))W = 0$~\cite{Ronveaux1995,Idiong2026}.
 
 \begin{proposition}[Whittaker--Hill and Darboux--Heun / Lam{\'e} Pullback]\label{prop:whittaker-hill-darboux}
 \begin{enumerate}
@@ -358,7 +358,7 @@ Similarly, for the Darboux--Heun equation with parameter $m = 1/a \in (0, 1)$, p
   \[
     w(v)^2 \le \frac{(a + b + c)\,w(0)^2 + w'(0)^2}{a - b - 7c} \qquad (\text{\code{whittaker\_hill\_sdsp\_bound\_c2}}).
   \]
-  \item \emph{(Darboux--Heun and Lam{\'e}.)} Let $m > 0$, let $x$ satisfy $0 < x(v) < 1$, $m x(v) < 1$, $(x')^2 = 4x(1-x)(1-mx)$, and $x'' = 2(1 - 2(1+m)x + 3mx^2)$, and let $u$ solve the General Heun equation at $x(v)$ with $a = 1/m$. Then $W(v) := x^{\frac{\gamma-1/2}{2}}(1-x)^{\frac{\delta-1/2}{2}}(1-mx)^{\frac{\varepsilon-1/2}{2}} u(x(v))$ solves
+  \item \emph{(Darboux--Heun and Lam{\'e}.)} Let $m \in (0, 1)$, $v \in (0, K(m))$, $x(v) := \operatorname{sn}^2(v \mid m)$, and let $u$ solve the General Heun equation at $x(v)$ with $a = 1/m$. Then $W(v) := x^{\frac{\gamma-1/2}{2}}(1-x)^{\frac{\delta-1/2}{2}}(1-mx)^{\frac{\varepsilon-1/2}{2}} u(x(v))$ solves
   \[
     W''(v) + \left(h_D + \frac{C_0}{x} + \frac{C_1}{1-x} + \frac{C_a}{1-mx} + C_\infty x\right) W(v) = 0,
   \]
@@ -606,16 +606,17 @@ Finally, consider the $n$-channel matrix Schr{\"o}dinger scattering equation $-w
 Applying backward Dual Split-DSP on $[x, R]$ and passing to the Jost scattering limit $R \to +\infty$ yields both a dimension-free scalar-envelope bound and a determinant bound (\code{matrix\_schrodinger\_jost\_envelope\_bound\_c2}, \code{matrix\_schrodinger\_jost\_det\_bound\_c2}):
 
 \begin{theorem}[Commutativity-Free Matrix Schr{\"o}dinger Jost Scattering Bounds]\label{thm:matrix-schrodinger}
-Let $k > 0$, $x_0 \in \R$, $v \in \C^n$, and let $w \in C^2([x_0, \infty); \C^n)$ solve $-w'' + (V_{\mathrm{att}} + V_{\mathrm{rep}})w = k^2 w$ with $V_{\mathrm{att}} \preceq 0$, $V_{\mathrm{att}}' \succeq 0$, $G_{\mathrm{rep}}(s) := k^2 I_n - V_{\mathrm{rep}}(s) \in \PD{n}$, and Jost dual energy limit
+Let $k > 0$, $x_0 \in \R$, $v \in \C^n$, and let $w \in C^2([x_0, \infty); \C^n)$ solve $-w'' + (V_{\mathrm{att}} + V_{\mathrm{rep}})w = k^2 w$ with $V_{\mathrm{att}} \preceq 0$, $V_{\mathrm{att}}' \succeq 0$, $G_{\mathrm{rep}}(s) := k^2 I_n - V_{\mathrm{rep}}(s) \in \PD{n}$, decaying potentials $V_{\mathrm{att}}(s) \to 0$, $V_{\mathrm{rep}}(s) \to 0$, and Jost vector asymptotics
 \[
-  \lim_{s \to +\infty}\Big(\lVert w(s)\rVert^2 + \langle w'(s), (k^2 I_n - V_{\mathrm{att}}(s) - V_{\mathrm{rep}}(s))^{-1} w'(s)\rangle\Big) = 2\lVert v\rVert^2.
+  w(s) - e^{i k s} v \to 0, \qquad w'(s) - i k e^{i k s} v \to 0 \qquad (s \to +\infty).
 \]
+(In Lean~4 these asymptotics are proved directly to imply $\det(k^2 I_n - V_{\mathrm{rep}}(s)) \to k^{2n}$ and the dual-energy limit $\lVert w(s)\rVert^2 + \langle w'(s), (k^2 I_n - V_{\mathrm{att}}(s) - V_{\mathrm{rep}}(s))^{-1} w'(s)\rangle \to 2\lVert v\rVert^2$.)
 \begin{enumerate}
   \item \emph{(Dimension-free scalar-envelope Jost bound.)} If $V_{\mathrm{rep}}(s) = \phi(s) B$ with $0 \preceq B \preceq I_n$, $\phi(s) < k^2$, $\phi'(s) \le 0$, and $\phi(s) \to 0$ as $s \to +\infty$, then for every $x \ge x_0$,
   \[
     \lVert w(x)\rVert^2 \le \frac{2}{1 - \phi(x)/k^2}\,\lVert v\rVert^2.
   \]
-  \item \emph{(General determinant Jost bound.)} If $V_{\mathrm{rep}}'(s) \preceq 0$ and $\det(k^2 I_n - V_{\mathrm{rep}}(s)) \to k^{2n}$ as $s \to +\infty$, then for every $x \ge x_0$,
+  \item \emph{(General determinant Jost bound.)} If $V_{\mathrm{rep}}'(s) \preceq 0$ on $[x_0, \infty)$, then for every $x \ge x_0$,
   \[
     \lVert w(x)\rVert^2 \le \frac{2 k^{2n}}{\det(k^2 I_n - V_{\mathrm{rep}}(x))}\,\lVert v\rVert^2.
   \]

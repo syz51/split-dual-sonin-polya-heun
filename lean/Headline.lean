@@ -74,17 +74,17 @@ theorem elementary_confluent_heun_tp_ceilings {c γ κ t : ℝ} {ψ : ℝ → �
   have h := heun_tp_ceilings_c2 hc hΔ hγ hκ (by rwa [hσ_eq]) ht hsol
   rwa [hσ_eq] at h
 
-/-- **Headline Theorem 3 (Closed-Form Slepian Gamow Tunneling Phase Bounds):**
-For every `c > 0`, `t_* > 1`, `θ_* > 0` with `cosh θ_* = t_*`, and any continuous phase `Φ` on
-`[0, θ_*]` with `Φ(0) = 0` and `Φ'(θ) = c √(t_*^2 - cosh^2 θ)` on `(0, θ_*)`:
-`(π / 4) c √(t_*^2 - 1) θ_* ≤ Φ(θ_*) ≤ (π / 2) c (t_*^2 - 1) / (√t_* + 1)`. -/
-theorem elementary_slepian_gamow_phase_bounds {c ts θs : ℝ} {Φ : ℝ → ℝ}
-    (hc : 0 < c) (hts : 1 < ts) (hθs : 0 < θs) (hch : Real.cosh θs = ts)
-    (hΦ0 : Φ 0 = 0) (hΦ_cont : ContinuousOn Φ (Icc 0 θs))
-    (hΦ_d : ∀ θ ∈ Ioo 0 θs, HasDerivAt Φ (c * Real.sqrt (ts ^ 2 - (Real.cosh θ) ^ 2)) θ) :
-    (Real.pi / 4) * c * Real.sqrt (ts ^ 2 - 1) * θs ≤ Φ θs ∧
-      Φ θs ≤ (Real.pi / 2) * c * (ts ^ 2 - 1) / (Real.sqrt ts + 1) :=
-  slepian_phase_closed_form_bounds hc hts hθs hch hΦ0 hΦ_cont hΦ_d
+/-- **Headline Theorem 3 (Closed-Form Slepian Gamow Tunneling Phase Bounds on Literal `intervalIntegral`):**
+For every `c > 0`, `t_* > 1`, `θ_* > 0` with `cosh θ_* = t_*`, the genuine Lebesgue interval integral
+`∫ θ in 0..θ_*, c √(t_*^2 - cosh^2 θ)` satisfies:
+`(π / 4) c √(t_*^2 - 1) θ_* ≤ ∫ θ in 0..θ_*, c √(t_*^2 - cosh^2 θ) ≤ (π / 2) c (t_*^2 - 1) / (√t_* + 1)`. -/
+theorem elementary_slepian_gamow_phase_bounds {c ts θs : ℝ}
+    (hc : 0 < c) (hts : 1 < ts) (hθs : 0 < θs) (hch : Real.cosh θs = ts) :
+    (Real.pi / 4) * c * Real.sqrt (ts ^ 2 - 1) * θs ≤
+      (∫ θ in (0 : ℝ)..θs, c * Real.sqrt (ts ^ 2 - (Real.cosh θ) ^ 2)) ∧
+    (∫ θ in (0 : ℝ)..θs, c * Real.sqrt (ts ^ 2 - (Real.cosh θ) ^ 2)) ≤
+      (Real.pi / 2) * c * (ts ^ 2 - 1) / (Real.sqrt ts + 1) :=
+  slepian_phase_closed_form_bounds hc hts hθs hch
 
 /-- **Headline Theorem 4 (Commutativity-Free Matrix Canonical Determinant Split-DSP):**
 For ANY `m × m` canonical Hamiltonian system `J y' = -(H₋ + H₊) y` (`Jᴴ = -J`) on `[t₀, t]` with
@@ -113,7 +113,8 @@ theorem elementary_matrix_canonical_det_sdsp
 /-- **Headline Theorem 5 (Commutativity-Free Matrix Schrödinger Jost Scattering Bounds):**
 For ANY `C²([x₀, ∞))` solution `w` of `-w'' + (V_att + V_rep) w = k² w` (`k > 0`) with
 `V_att ⪯ 0`, `V_att' ⪰ 0`, `V_rep' ⪯ 0`, `k² I - V_rep ≻ 0` (ZERO commutativity!),
-`(det(k² I - V_rep(s))).re → k^{2n}` and Jost dual energy `→ 2 ‖v‖²` as `s → +∞`, every `x ≥ x₀` obeys
+decaying potentials `V_att(s) → 0`, `V_rep(s) → 0`, and textbook Jost vector asymptotics
+`w(s) - exp(i k s) v → 0`, `w'(s) - i k exp(i k s) v → 0` as `s → +∞`, every `x ≥ x₀` obeys
 `‖w(x)‖² ≤ 2 k^{2n} / (det(k² I - V_rep(x))).re · ‖v‖²`. -/
 theorem elementary_matrix_schrodinger_jost_det_bound
     {n : Type*} [Fintype n] [DecidableEq n]
@@ -125,20 +126,21 @@ theorem elementary_matrix_schrodinger_jost_det_bound
     (hGrep_pd : ∀ s ∈ Set.Ici x₀, ((k ^ 2) • (1 : Matrix n n ℂ) - Vrep s).PosDef)
     (hVatt_d : ∀ s ∈ Set.Ici x₀, ∀ i j, HasDerivAt (fun u => Vatt u i j) (Vatt' s i j) s)
     (hVrep_d : ∀ s ∈ Set.Ici x₀, ∀ i j, HasDerivAt (fun u => Vrep u i j) (Vrep' s i j) s)
-    (hdet_lim : Tendsto (fun s => (((k ^ 2) • (1 : Matrix n n ℂ) - Vrep s).det).re)
-      atTop (𝓝 (k ^ (2 * Fintype.card n))))
+    (hVatt_lim : ∀ i j : n, Tendsto (fun s : ℝ => Vatt s i j) atTop (𝓝 0))
+    (hVrep_lim : ∀ i j : n, Tendsto (fun s : ℝ => Vrep s i j) atTop (𝓝 0))
     (hw_d : ∀ s ∈ Set.Ici x₀, ∀ i, HasDerivAt (fun u => w u i) (w' s i) s)
     (hw'_d : ∀ s ∈ Set.Ici x₀, ∀ i,
       HasDerivAt (fun u => w' u i)
         ((-(((k ^ 2) • (1 : Matrix n n ℂ) - Vatt s - Vrep s) *ᵥ w s)) i) s)
-    (hjost : Tendsto
-      (fun s => (star (w s) ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ w s).re +
-        (star (w' s) ⬝ᵥ ((k ^ 2) • (1 : Matrix n n ℂ) - Vatt s - Vrep s)⁻¹ *ᵥ w' s).re)
-      atTop (𝓝 (2 * (star v ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ v).re))) :
+    (hw_jost : ∀ i : n, Tendsto (fun s : ℝ =>
+      w s i - Complex.exp (Complex.I * (k : ℂ) * (s : ℂ)) * v i) atTop (𝓝 0))
+    (hw'_jost : ∀ i : n, Tendsto (fun s : ℝ =>
+      w' s i - Complex.I * (k : ℂ) * Complex.exp (Complex.I * (k : ℂ) * (s : ℂ)) * v i)
+      atTop (𝓝 0)) :
     (star (w x) ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ w x).re ≤
       2 * k ^ (2 * Fintype.card n) / ((((k ^ 2) • (1 : Matrix n n ℂ) - Vrep x).det).re) *
         (star v ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ v).re :=
   matrix_schrodinger_jost_det_bound_c2 hk hx hVatt_neg hVatt'_ge hVrep'_le hGrep_pd
-    hVatt_d hVrep_d hdet_lim hw_d hw'_d hjost
+    hVatt_d hVrep_d hVatt_lim hVrep_lim hw_d hw'_d hw_jost hw'_jost
 
 end SplitDualSoninPolya.Headline
