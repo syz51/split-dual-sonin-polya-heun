@@ -1,9 +1,10 @@
 # Split-Potential Dual Sonin–Pólya Theory, Matrix Canonical Systems, General Heun Uniformization, and Two-Sided Shifted Langer–I₀ Gamow Tunneling Bounds
 
 [![5-Kernel Verification](https://github.com/syz51/split-dual-sonin-polya-heun/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/split-dual-sonin-polya-heun/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24867611.svg)](https://doi.org/10.5281/zenodo.24867611)
 [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSE)
 
-**[Read the Paper (PDF)](paper/split-dual-sonin-polya-heun.pdf)** · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
+**[Read the Paper (PDF)](paper/split-dual-sonin-polya-heun.pdf)** · [Zenodo Preprint (`v1.0.0`)](https://doi.org/10.5281/zenodo.24867612) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
 
 This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
 
