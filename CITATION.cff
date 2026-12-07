@@ -3,7 +3,8 @@ message: "If you cite this paper or its Lean 4 formalization, please cite it usi
 type: software
 title: "Split-Potential Dual Sonin–Pólya Theory, Matrix Canonical Systems, General Heun Uniformization, and Two-Sided Shifted Langer–I₀ Gamow Tunneling Bounds"
 version: 1.1.0
-doi: 10.5281/zenodo.24867611
+# Concept DOI (all versions): 10.5281/zenodo.24867611
+doi: 10.5281/zenodo.24926831
 date-released: "2026-12-07"
 authors:
   - family-names: Sun
