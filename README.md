@@ -9,6 +9,10 @@
 
 This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
 
+> **Companion Journal-Ready Split (Dec 2026):** For focused journal submission with full self-contained proofs, this archival multi-part preprint (`v1.0.0`/`v1.1.0`, [`PALOMAR-2026-12-06-000071`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000071&version=1)) has been split into two standalone companion papers:
+> - **Paper A (Scalar Split-DSP & Shifted Langer–I₀ Gamow Envelopes):** [`syz51/scalar-split-dsp-heun-gamow`](https://github.com/syz51/scalar-split-dsp-heun-gamow) · Zenodo Concept DOI [`10.5281/zenodo.24945381`](https://doi.org/10.5281/zenodo.24945381)
+> - **Paper B (Commutativity-Free Determinant-Weighted Matrix Split-DSP):** [`syz51/matrix-split-dsp-canonical-heun`](https://github.com/syz51/matrix-split-dsp-canonical-heun) · Zenodo Concept DOI [`10.5281/zenodo.24945853`](https://doi.org/10.5281/zenodo.24945853)
+
 ## Main Results
 
 The classical Sonin–Pólya theorem breaks down on non-monotone potentials, classically forbidden tunneling zones, and noncommutative matrix differential systems. We introduce an integral-free, Gronwall-free **Split-Potential Dual Sonin–Pólya (Split-DSP)** framework across four pillars:
