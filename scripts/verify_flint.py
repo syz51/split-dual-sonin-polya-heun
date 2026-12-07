@@ -56,7 +56,7 @@ def arb_bessel_i0(x: arb, n_terms: int = 80) -> arb:
         term = term * half2 / arb((k + 1) ** 2)
     # Tail bound: for k >= n_terms with half2 / (n_terms+1)^2 < 1/2, tail <= 2 * |term|
     ratio = half2 / arb((n_terms + 1) ** 2)
-    assert float(ratio.upper()) < 0.5, "Increase n_terms for Bessel I0 tail"
+    assert ratio < arb("0.5"), "Increase n_terms for Bessel I0 tail"
     tail_rad = (2 * abs(term)).upper()
     return total + arb(0, tail_rad)
 

@@ -13,7 +13,7 @@ This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 form
 
 The classical Sonin–Pólya theorem breaks down on non-monotone potentials, classically forbidden tunneling zones, and noncommutative matrix differential systems. We introduce an integral-free, Gronwall-free **Split-Potential Dual Sonin–Pólya (Split-DSP)** framework across four pillars:
 
-### 1. Scalar Split-DSP, Confluent Heun, Four-Family Unification & Elementary Liouville–Green (Theorems 1–2, 4, Corollary 3)
+### 1. Scalar Split-DSP, Confluent Heun-Type, Four-Family Unification & Elementary Liouville–Green (Theorems 1–2, 4, Corollary 3)
 
 For any split $P = P_- + P_+$ with $P_-' \le 0 \le P_+'$, floor $P_- \ge \Lambda$, and $P_+ + \Lambda > 0$, the ratio functional
 
@@ -21,7 +21,7 @@ $$
 \mathcal{M}_{t_0}(t) = \frac{P_+(t_0) + \Lambda}{P_+(t) + \Lambda}\Big(P(t) w(t)^2 + w'(t)^2\Big)
 $$
 
-is nonincreasing along $w'' + P w = 0$. Applied to the four-parameter Confluent Heun equation $((t^2 - 1)\psi')' + (c^2 t^2 + \gamma t - \chi + \kappa/t^2)\psi = 0$ on $[1, \infty)$:
+is nonincreasing along $w'' + P w = 0$. Applied to the four-parameter confluent Heun-type equation $((t^2 - 1)\psi')' + (c^2 t^2 + \gamma t - \chi + \kappa/t^2)\psi = 0$ on $[1, \infty)$ (standard confluent Heun when $\kappa = 0$, reducible via $u = t^2$ to standard confluent Heun when $\gamma = 0$, and a three-finite-regular-singular-point confluent Heun-type extension at $t = -1, 0, 1$ plus $\infty$ with indicial difference $\sqrt{1 + 4\kappa}$ at $t = 0$ when $\gamma < 0$ and $\kappa > 0$):
 
 - **Universal exterior decay & 3-regime Frobenius limit (Theorem 2):** Across bulk ($\Delta > 0$), simple turning point ($\Delta = 0, Q'(1) > 0$), and coalescing double turning point ($\Delta = 0, Q'(1) = 0$) regimes, $\lvert \psi(t) \rvert \le C_{\mathrm{SDSP}}(c, \chi, \gamma, \kappa; t_0) (t^2 - 1)^{-1/2} \lvert \psi(1) \rvert$, with universal turning-point ceilings $2/\sqrt{\sigma c}$ (simple TP, $\sigma > 0$) and $3 c^{-1/3}$ (double TP, $\sigma = 0$), plus a sharp $\Delta < 0$ strict-increase obstruction.
 - **Four-family unification (Corollary 3):** Specializes directly to 1D PSWFs (uniform constant $2.116/t$ for $c \ge 2, t \ge 2$), higher-dimensional ball Slepian GPSWFs (dimension $d$), Clifford PSWFs, and two-center Coulomb $H_2^+$ wave functions.

@@ -45,7 +45,9 @@
 
 \author{Yizhe Sun}
 \email{syzroy@gmail.com}
-\date{December 5, 2026}
+\date{December 7, 2026}
+
+\thanks{Repository: \url{https://github.com/syz51/split-dual-sonin-polya-heun}.\\ Zenodo DOI: \url{https://doi.org/10.5281/zenodo.24867611}; Palomar: \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000071&version=1}{\texttt{PALOMAR-2026-12-06-000071}}.}
 
 \makeatletter
 \g@addto@macro\@setauthors{%
@@ -61,30 +63,30 @@
 \begin{document}
 
 \begin{abstract}
-The classical Sonin--P{\'o}lya theorem yields sharp pointwise amplitude bounds for scalar Sturm--Liouville equations $w'' + P(t) w = 0$ only when the potential $P$ is monotone, and it breaks down completely in three settings: non-monotone multi-term potentials, classically forbidden tunneling zones ($Q < 0$), and noncommutative matrix differential systems where $[P(t), R(t)] \neq 0$.
-We introduce a unified, integral-free, Gronwall-free \emph{Split-Potential Dual Sonin--P{\'o}lya} (Split-DSP) theory and develop four interconnected pillars of explicit non-asymptotic bounds and sharp obstructions.
+The classical Sonin--P{\'o}lya theorem yields sharp amplitude bounds for $w'' + P(t) w = 0$ only when $P$ is monotone, failing for non-monotone potentials, classically forbidden tunneling zones ($Q < 0$), and noncommutative matrix systems ($[P, R] \neq 0$).
+We introduce a unified, integral-free, Gronwall-free \emph{Split-Potential Dual Sonin--P{\'o}lya} (Split-DSP) theory developing four interconnected pillars of explicit non-asymptotic bounds and sharp obstructions.
 
-First, for any scalar split $P = P_- + P_+$ with $P_-' \le 0 \le P_+'$ and $P_- \ge \Lambda$, the ratio functional $\mathcal{M}_{t_0}(t) = \frac{P_+(t_0)+\Lambda}{P_+(t)+\Lambda}(P(t)w(t)^2 + w'(t)^2)$ is nonincreasing.
-Applied to the four-parameter Confluent Heun equation $((t^2-1)\psi')' + (c^2 t^2 + \gamma t - \chi + \kappa/t^2)\psi = 0$ on $[1,\infty)$, a two-stage Stage-1/Stage-2 energy stitch yields universal pointwise exterior decay $O((t^2-1)^{-1/2})$ for all $\Delta = Q(1) \ge 0$, universal turning-point ceilings $2/\sqrt{\sigma c}$ (simple turning point, $\sigma > 0$) and $3 c^{-1/3}$ (double coalescing turning point, $\sigma = 0$), a sharp $\Delta < 0$ strict-increase obstruction, and a four-family unification covering one-dimensional prolate spheroidal wave functions (PSWFs, with explicit uniform constant $2.116/t$ for $c \ge 2, t \ge 2$, alongside an independent elementary Liouville--Green bound $2(1 + \frac{2}{3c})\exp(\frac{25}{243c})/t$), $d$-dimensional ball Slepian GPSWFs, Clifford PSWFs, and two-center Coulomb $H_2^+$ wave functions.
+First, for any split $P = P_- + P_+$ with $P_-' \le 0 \le P_+'$ and $P_- \ge \Lambda$, $\mathcal{M}_{t_0}(t) = \frac{P_+(t_0)+\Lambda}{P_+(t)+\Lambda}(P(t)w(t)^2 + w'(t)^2)$ is nonincreasing.
+For the four-parameter confluent Heun-type equation $((t^2-1)\psi')' + (c^2 t^2 + \gamma t - \chi + \kappa/t^2)\psi = 0$ on $[1,\infty)$---standard confluent Heun when $\kappa = 0$, reducible via $u = t^2$ to standard confluent Heun when $\gamma = 0$, and a three-finite-regular-singular-point confluent Heun-type extension ($t = -1, 0, 1$ plus $\infty$, indicial difference $\sqrt{1+4\kappa}$ at $t=0$) when $\gamma < 0$ and $\kappa > 0$---a two-stage energy stitch yields universal decay $O((t^2-1)^{-1/2})$ for $\Delta = Q(1) \ge 0$, turning-point ceilings $2/\sqrt{\sigma c}$ ($\sigma > 0$) and $3 c^{-1/3}$ ($\sigma = 0$), a sharp $\Delta < 0$ obstruction, and a four-family unification: 1D PSWFs (uniform $2.116/t$ for $c, t \ge 2$, plus elementary Liouville--Green $2(1 + \frac{2}{3c})\exp(\frac{25}{243c})/t$), $d$-dimensional ball Slepian GPSWFs, Clifford PSWFs, and two-center Coulomb $H_2^+$.
 
-Second, we extend Split-DSP to asymmetric Jacobi GPSWFs (resolving the exact $\alpha \ge -\frac{1}{2}$ boundary and proving the $\alpha < -\frac{1}{2}$ obstruction), rescue the five-parameter General Heun equation on $[x_0,\infty)$ ($x_0 > a > 1$) via the logarithmic Liouville--Euler pullback $s = \log x$ (with a sharp inter-singularity obstruction on $(1,a)$ for $\varepsilon \notin [0,2]$), and obtain explicit envelopes for Whittaker--Hill and elliptic Darboux--Heun / Lam{\'e} equations via the real Jacobi elliptic function $\operatorname{sn}^2(v \mid m)$.
+Second, we extend Split-DSP to asymmetric Jacobi GPSWFs (resolving the sharp $\alpha \ge -\frac{1}{2}$ boundary and $\alpha < -\frac{1}{2}$ obstruction), rescue the five-parameter General Heun equation on $[x_0,\infty)$ ($x_0 > a > 1$) via $s = \log x$ (with sharp $(1,a)$ obstruction for $\varepsilon \notin [0,2]$), and treat Whittaker--Hill and elliptic Darboux--Heun / Lam{\'e} equations via $\operatorname{sn}^2(v \mid m)$.
 
-Third, inside classically forbidden tunneling zones $Q = -R < 0$, we establish two-sided Hyperbolic Split-DSP inequalities, a constant-cap Airy/linear Sturm--Wronskian bridge across turning points, a two-sided Shifted Langer--$I_0$ Gamow enclosure bracketing $\psi(\cosh\theta)$ between scaled $I_0(\Phi(\theta))$ and $I_0(\Theta(\theta))$ envelopes, a sharp unweighted lower bound $I_0(\Phi(\theta)) \le \psi(\cosh\theta)$, and closed-form Slepian tunneling phase bounds $\frac{\pi}{4} c\sqrt{t_*^2-1}\,\theta_* \le \Phi(\theta_*) \le \frac{\pi}{2} c\frac{t_*^2-1}{\sqrt{t_*}+1}$.
+Third, in forbidden zones $Q = -R < 0$, we establish two-sided Hyperbolic Split-DSP, a constant-cap Airy/linear bridge, a two-sided Shifted Langer--$I_0$ Gamow bracket between scaled $I_0(\Phi(\theta))$ and $I_0(\Theta(\theta))$, a sharp lower bound $I_0(\Phi(\theta)) \le \psi(\cosh\theta)$, and closed-form Slepian phase bounds $\frac{\pi}{4} c\sqrt{t_*^2-1}\,\theta_* \le \Phi(\theta_*) \le \frac{\pi}{2} c\frac{t_*^2-1}{\sqrt{t_*}+1}$.
 
-Fourth, in the noncommutative matrix setting, we prove an exact commutator obstruction showing that no local Hermitian Lyapunov form can kill cross-terms when $[P, R] \neq 0$, and bypass it completely using PSD congruence trace dominance and Jacobi's determinant derivative: for any $m \times m$ canonical Hamiltonian system $J y' = -(H_- + H_+) y$ ($J^* = -J$, $H_-' \preceq 0 \preceq H_+'$) with \emph{zero commutativity assumptions}, both primal ($\det(H_+ + \Lambda_-)^{-1}$) and dual ($\det(H_- + \Lambda_+)$) determinant-weighted energies are globally nonincreasing.
-This yields global weighted matrix Sturm--Liouville monotonicity, dimension-free Matrix Confluent Heun exterior decay via Schur-complement Frobenius regularity ($\Delta - \Delta Q^{-1}\Delta \succeq 0$), and commutativity-free Matrix Schr{\"o}dinger Jost scattering bounds $\lVert w(x)\rVert^2 \le \frac{2 k^{2n}}{\det(k^2 I - V_{\mathrm{rep}}(x))} \lVert v\rVert^2$.
+Fourth, for noncommutative matrix systems, we prove a local Hermitian Lyapunov commutator obstruction when $[P, R] \neq 0$ and bypass it via PSD congruence trace dominance and Jacobi's determinant derivative: for any $m \times m$ canonical system $J y' = -(H_- + H_+) y$ ($J^* = -J$, $H_-' \preceq 0 \preceq H_+'$) with \emph{zero commutativity assumptions}, both primal ($\det(H_+ + \Lambda_-)^{-1}$) and dual ($\det(H_- + \Lambda_+)$) determinant-weighted energies are globally nonincreasing, yielding weighted matrix Sturm--Liouville monotonicity, dimension-free Matrix Confluent Heun decay via Schur-complement Frobenius regularity ($\Delta - \Delta Q^{-1}\Delta \succeq 0$), and Matrix Schr{\"o}dinger Jost bounds $\lVert w(x)\rVert^2 \le \frac{2 k^{2n}}{\det(k^2 I - V_{\mathrm{rep}}(x))} \lVert v\rVert^2$.
 
-Every numbered theorem, proposition, lemma, and corollary ($40$ comparator-checked declarations across three parallel shards, plus $5$ raw-Mathlib headline theorems) is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions across five independent kernels in three languages.
+Every numbered theorem, proposition, lemma, and corollary ($40$ comparator-checked declarations across three shards, plus $5$ raw-Mathlib headline theorems) is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions.
 \end{abstract}
 
 \maketitle
+\newpage
 
 \section{Introduction and Main Results}\label{sec:intro}
 
 The classical Sonin--P{\'o}lya theorem~\cite[Theorem~7.31.1]{Szego1975} is one of the cleanest non-asymptotic tools in the theory of second-order linear differential equations: for a scalar equation $w'' + P(t) w = 0$ with $P(t) > 0$, the modified energy $E(t) = w(t)^2 + w'(t)^2/P(t)$ satisfies $E'(t) = -(P'(t)/P(t)^2) w'(t)^2$, so $E$ is nonincreasing whenever $P' \ge 0$, whereas the dual energy $F(t) = P(t) w(t)^2 + w'(t)^2$ satisfies $F'(t) = P'(t) w(t)^2$, so $F$ is nonincreasing whenever $P' \le 0$.
 Despite its simplicity, this classical dichotomy fails abruptly in three broad regimes of special-function theory and mathematical physics:
 \begin{enumerate}
-  \item \emph{Non-monotone multi-term potentials:} Equations of Confluent Heun, Asymmetric Jacobi, General Heun, and Whittaker--Hill type~\cite{Ronveaux1995,Maier2007,KarouiSouabni2016} produce Liouville-normal potentials $P(t) = P_-(t) + P_+(t)$ combining decreasing terms ($P_-' \le 0$) and increasing terms ($P_+' \ge 0$), where neither $E$ nor $F$ is monotone.
+  \item \emph{Non-monotone multi-term potentials:} Equations of confluent Heun-type, Asymmetric Jacobi, General Heun, and Whittaker--Hill type~\cite{Ronveaux1995,Maier2007,KarouiSouabni2016} produce Liouville-normal potentials $P(t) = P_-(t) + P_+(t)$ combining decreasing terms ($P_-' \le 0$) and increasing terms ($P_+' \ge 0$), where neither $E$ nor $F$ is monotone.
   \item \emph{Classically forbidden Gamow tunneling zones:} Beyond the critical turning-point threshold ($\Delta = Q(1) < 0$), solutions of $((t^2-1)\psi')' + Q(t)\psi = 0$ grow exponentially in $[1, t_*]$ before oscillating for $t > t_*$; pointwise bounds require two-sided hyperbolic/Bessel-$I_0$ comparison envelopes and closed-form phase control~\cite{Olver1997,Dunster2017}.
   \item \emph{Noncommutative matrix systems:} For vector Sturm--Liouville equations $w'' + P(t) w = 0$ or canonical Hamiltonian systems $J y' = -H(t) y$~\cite{Remling2018,Bondarenko2026,MakarovPoltoratskiZhang2026} with Hermitian matrix potentials $P(t), H(t) \in \Herm{n}$, naive matrix generalizations of Sonin--Pólya fail due to commutator cross-terms $[P(t), R(t)] \neq 0$.
 \end{enumerate}
@@ -97,6 +99,7 @@ The key algebraic observation is remarkably simple: for any split $P = P_- + P_+
 \]
 In the noncommutative matrix setting, we prove that no local Hermitian Lyapunov matrix can eliminate the commutator obstruction, and show that the exact scalar ratio $\frac{P_+(t_0)+\Lambda}{P_+(t)+\Lambda}$ generalizes unconditionally---with \emph{zero commutativity assumptions}---to the determinant ratio $\frac{\det(H_+(t_0)+\Lambda_-)}{\det(H_+(t)+\Lambda_-)}$ via PSD congruence trace dominance ($\tr(G^{-1}H)\, G \succeq H$) and Jacobi's determinant formula $\frac{d}{dt}\det G = \det(G)\,\tr(G^{-1}G')$.
 
+In Section~\ref{sec:scalar}, our four-parameter family $((t^2-1)\psi')' + (c^2 t^2 + \gamma t - \chi + \kappa/t^2)\psi = 0$ is a standard confluent Heun equation when $\kappa = 0$ (two finite regular singular points $t = \pm 1$ plus $\infty$, covering 1D PSWFs and two-center Coulomb $H_2^+$), reduces via $u = t^2$ to standard confluent Heun when $\gamma = 0$ (covering $d$-dimensional ball Slepian GPSWFs and Clifford PSWFs), and forms a three-finite-regular-singular-point confluent Heun-type extension ($t = -1, 0, 1$ plus $\infty$, with indicial difference $\sqrt{1 + 4\kappa}$ at $t = 0$) when both $\gamma < 0$ and $\kappa > 0$ (more generally whenever $\gamma \neq 0$ and $\kappa \neq 0$).
 Table~\ref{tab:overview} summarizes our four main pillars and their headline inequalities.
 
 \begin{table}[t]
@@ -109,7 +112,7 @@ Table~\ref{tab:overview} summarizes our four main pillars and their headline ine
 \toprule
 Pillar & Equation / Regime & Headline Non-Asymptotic Bound or Obstruction \\
 \midrule
-\S\ref{sec:scalar} & Confluent Heun, $4$-family PSWF/$H_2^+$ & $\lvert\psi(t)\rvert \le \frac{C_{\mathrm{SDSP}}}{\sqrt{t^2-1}}\lvert\psi(1)\rvert$; $3c^{-1/3}$, $\frac{2}{\sqrt{\sigma c}}$ TP; $\frac{2.116}{t}$ (1D) \\
+\S\ref{sec:scalar} & Confluent Heun-type, $4$-family PSWF/$H_2^+$ & $\lvert\psi(t)\rvert \le \frac{C_{\mathrm{SDSP}}}{\sqrt{t^2-1}}\lvert\psi(1)\rvert$; $3c^{-1/3}$, $\frac{2}{\sqrt{\sigma c}}$ TP; $\frac{2.116}{t}$ (1D) \\
 \S\ref{sec:heun} & Jacobi GPSWF, Gen.\ Heun, Darboux & $O((t-1)^{-(\alpha+1)/2}(t+1)^{-(\beta+1)/2})$ ($\alpha\ge -\frac{1}{2}$); $s=\log x$; Lam{\'e} \\
 \S\ref{sec:gamow} & Forbidden zone $Q = -R < 0$ & $\sqrt{\frac{\Phi}{\sqrt{R(1)}\sinh\theta}} I_0(\Phi) \le \psi \le \tilde{R}_+^{-1/4}\sqrt{\frac{\Theta}{\sinh\theta}} I_0(\Theta)$; $\Phi$ bracket \\
 \S\ref{sec:matrix} & Matrix Canonical, Heun, Schr{\"o}dinger & $\frac{\det G_+(t_0)}{\det G_+(t)} y^* H y \downarrow$; $\Delta-\Delta Q^{-1}\Delta \succeq 0$; Jost $\frac{2k^{2n}}{\det(k^2 I - V_{\mathrm{rep}})}$ \\
@@ -120,7 +123,7 @@ Pillar & Equation / Regime & Headline Non-Asymptotic Bound or Obstruction \\
 
 \subsection*{Related Work}
 Prolate spheroidal wave functions (PSWFs) and their higher-dimensional generalizations originate in Slepian--Pollak~\cite{SlepianPollak1961}, Landau--Pollak~\cite{LandauPollak1961}, and Slepian~\cite{Slepian1964}, with modern numerical and analytic foundations developed by Xiao--Rokhlin--Yarvin~\cite{XiaoRokhlinYarvin2001}, Osipov--Rokhlin--Xiao~\cite{OsipovRokhlinXiao2013}, Bonami--Jaming--Karoui~\cite{BonamiJamingKaroui2021}, Karoui--Souabni~\cite{KarouiSouabni2016}, Greengard~\cite{Greengard2024}, and Ghaffari--Souabni~\cite{GhaffariSouabni2025}.
-Uniform asymptotic expansions of PSWFs via Airy and Bessel comparison equations were developed by Dunster~\cite{Dunster2017} following Olver's turning-point theory~\cite{Olver1997}, while Maier~\cite{Maier2007} and Ronveaux~\cite{Ronveaux1995} catalogued the normal forms and symmetries of the General Heun equation (see also Idiong~\cite{Idiong2026} for recent Lam{\'e}--Heun spectral geometry).
+Uniform asymptotic expansions of PSWFs via Airy and Bessel comparison equations were developed by Dunster~\cite{Dunster2017} following Olver's turning-point theory~\cite{Olver1997}, while Maier~\cite{Maier2007} and Ronveaux (ed.)~\cite{Ronveaux1995} catalogued the normal forms and symmetries of the General and Confluent Heun equations (see also Idiong~\cite{Idiong2026} for recent Lam{\'e}--Heun spectral geometry).
 In the matrix setting, matrix Schr{\"o}dinger and Lieb--Thirring operators~\cite{LaptevWeidl2000}, matrix inverse Sturm--Liouville problems~\cite{Bondarenko2026}, and canonical Hamiltonian systems~\cite{Remling2018,MakarovPoltoratskiZhang2026} form active areas of spectral theory, yet non-asymptotic commutativity-free Sonin--P{\'o}lya envelopes have remained absent because local quadratic Lyapunov forms fail off the commuting locus.
 
 Three recent preprints from late 2026 address complementary questions and should be clearly differentiated from our results:
@@ -133,7 +136,7 @@ Throughout, $\R$ and $\C$ denote the real and complex fields, $\Mat{n}$ denotes 
 We write $\Herm{n} := \{M \in \Mat{n} : M^* = M\}$, $\PSD{n} := \{M \in \Herm{n} : M \succeq 0\}$, and $\PD{n} := \{M \in \Herm{n} : M \succ 0\}$.
 For any $C^2$ function $f$ on $[a,\infty)$ (with one-sided derivatives at $a$), we write $f'$ and $f''$ for the first and second derivatives on $[a,\infty)$ (formalized in Lean~4 via \code{ContDiffOn} and \code{derivWithin}).
 
-\section{Scalar Split-Potential Dual Sonin--P{\'o}lya, Confluent Heun, and Elementary Liouville--Green}\label{sec:scalar}
+\section{Scalar Split-Potential Dual Sonin--P{\'o}lya, Confluent Heun-Type Equations, and Elementary Liouville--Green}\label{sec:scalar}
 
 \subsection{The Scalar Split-Potential Dual Sonin--P{\'o}lya Principle}
 
@@ -163,13 +166,14 @@ Thus $\mathcal{M}_{t_0}(t) \le \mathcal{M}_{t_0}(t_0) = P(t_0)w(t_0)^2 + w'(t_0)
 Since $P(t) = P_-(t) + P_+(t) \ge P_+(t) + \Lambda > 0$ and $w'(t)^2 \ge 0$, we have $(P_+(t)+\Lambda)w(t)^2 \le P(t)w(t)^2 + w'(t)^2$, and dividing by $P_+(t)+\Lambda$ yields~\eqref{eq:sdsp-amp} (\code{sonin\_polya\_split\_Icc\_bound}).
 \end{proof}
 
-\subsection{Four-Parameter Confluent Heun Equations and Universal Turning-Point Ceilings}
+\subsection{Four-Parameter Confluent Heun-Type Equations and Universal Turning-Point Ceilings}
 
-Consider the four-parameter Confluent Heun Sturm--Liouville equation on $[1, \infty)$:
+Consider the four-parameter confluent Heun-type Sturm--Liouville equation on $[1, \infty)$:
 \begin{equation}\label{eq:confluent-heun}
   \frac{d}{dt}\!\big((t^2-1)\psi'(t)\big) + Q(t)\psi(t) = 0, \qquad Q(t) := c^2 t^2 + \gamma t - \chi + \frac{\kappa}{t^2},
 \end{equation}
 with $c > 0$ and $\chi, \gamma, \kappa \in \R$.
+By singularity type,~\eqref{eq:confluent-heun} is a standard confluent Heun equation when $\kappa = 0$ (two finite regular singular points $t = \pm 1$ and an irregular singular point at $\infty$, covering 1D PSWFs and two-center Coulomb $H_2^+$~\cite{Ronveaux1995}), reduces via $u = t^2$ to standard confluent Heun when $\gamma = 0$ (covering $d$-dimensional ball Slepian GPSWFs and Clifford PSWFs), and forms a three-finite-regular-singular-point confluent Heun-type extension (regular singular points $t = -1, 0, 1$ plus $\infty$, with indicial roots $\frac{1}{2}(1 \pm \sqrt{1 + 4\kappa})$ and indicial difference $\sqrt{1 + 4\kappa}$ at $t = 0$) whenever both $\gamma \neq 0$ and $\kappa \neq 0$ (in particular when $\gamma < 0$ and $\kappa > 0$).
 Define the turning-point threshold and dimensionless margin
 \[
   \Delta := Q(1) = c^2 + \gamma - \chi + \kappa, \qquad
@@ -188,8 +192,8 @@ Define the exact $2 \times 2$ spectral matching ceiling and closed-form Split-DS
   C_{\mathrm{SDSP}}(c,\chi,\gamma,\kappa; t_0) &:= \sqrt{\frac{\lambda_{\max}(t_0^2 - 1,\, Q(t_0))}{P_+(t_0) + c^2}}. \label{eq:heun-csdsp}
 \end{align}
 
-\begin{theorem}[Four-Parameter Confluent Heun Exterior Decay, Turning-Point Ceilings, and Obstruction]\label{thm:heun-confluent}
-Let $c > 0$, $\chi, \gamma, \kappa \in \R$, and let $\psi \in C^2([1, \infty))$ solve~\eqref{eq:confluent-heun} on $[1, \infty)$.
+\begin{theorem}[Four-Parameter Confluent Heun-Type Exterior Decay, Turning-Point Ceilings, and Obstruction]\label{thm:heun-confluent}
+Let $c > 0$, $\chi, \gamma, \kappa \in \R$, and let $\psi \in C^2([1, \infty))$ solve the four-parameter confluent Heun-type equation~\eqref{eq:confluent-heun} on $[1, \infty)$ (standard confluent Heun when $\kappa = 0$, or in $u = t^2$ when $\gamma = 0$; a three-finite-regular-singular-point confluent Heun-type extension at $t = -1, 0, 1$ plus $\infty$ with indicial difference $\sqrt{1 + 4\kappa}$ at $t = 0$ when $\gamma < 0$ and $\kappa > 0$).
 \begin{enumerate}
   \item \emph{(Frobenius regularity and Stage-1 monotonicity.)} If $\Delta \ge 0$ and $\sigma \ge 0$, then $2\psi'(1) + \Delta\,\psi(1) = 0$, the Stage-1 Sonin--P{\'o}lya energy
   \[
@@ -255,12 +259,12 @@ For every $c > 0$, $0 \le s \le 1$, $t \ge 2$, and every $\psi \in C^2([1,\infty
 \end{equation}
 \end{theorem}
 
-Table~\ref{tab:scalar-comparison} reports $60$-digit FLINT/Arb cross-checks (\code{scripts/verify\_flint.py}) comparing $C_{\mathrm{DSP}}(c, s)$, $C_{\mathrm{LG}}(c)$, and the Confluent Heun turning-point ceilings.
+Table~\ref{tab:scalar-comparison} reports $60$-digit FLINT/Arb cross-checks (\code{scripts/verify\_flint.py}) comparing $C_{\mathrm{DSP}}(c, s)$, $C_{\mathrm{LG}}(c)$, and the confluent Heun-type turning-point ceilings.
 Notice that the worst-case $1/t$ constant for $c \ge 2, t \ge 2$ occurs at $(c, s, t) = (2, 0, 2)$ with $\frac{2}{\sqrt{3}}C_{\mathrm{DSP}}(2,0) = 2.11537458\ldots < 2.116$, while at the turning point $s = 1$, $C_{\mathrm{DSP}}(2,1) = \sqrt{2} = 2/\sqrt{2}$ holds with exact equality and $C_{\mathrm{DSP}}(c, 1) \sim \sqrt{2 + \sqrt{2}}/\sqrt{c}$ strictly improves on $C_{\mathrm{LG}}(c) \to 2$ as $c \to \infty$.
 
 \begin{table}[t]
 \centering
-\caption{60-digit FLINT/Arb comparison of 1D PSWF constants $C_{\mathrm{DSP}}(c,s)$ vs.\ $C_{\mathrm{LG}}(c)$ and Confluent Heun turning-point ceilings: double TP at $(\gamma,\kappa)=(0,c^2)$, $t_0 = \sqrt{1+c^{-2/3}}$ vs.\ $3c^{-1/3}$, and simple TP at $(\gamma,\kappa)=(-c^2,0)$ ($\sigma=\frac{1}{2}$), $t_0 = \sqrt{1+c^{-1}}$ vs.\ $2/\sqrt{\sigma c}$.}
+\caption{60-digit FLINT/Arb comparison of 1D PSWF constants $C_{\mathrm{DSP}}(c,s)$ vs.\ $C_{\mathrm{LG}}(c)$ and confluent Heun-type turning-point ceilings: double TP at $(\gamma,\kappa)=(0,c^2)$, $t_0 = \sqrt{1+c^{-2/3}}$ vs.\ $3c^{-1/3}$, and simple TP at $(\gamma,\kappa)=(-c^2,0)$ ($\sigma=\frac{1}{2}$), $t_0 = \sqrt{1+c^{-1}}$ vs.\ $2/\sqrt{\sigma c}$.}
 \label{tab:scalar-comparison}
 \vspace{-0.4em}
 \small
@@ -627,6 +631,13 @@ Let $k > 0$, $x_0 \in \R$, $v \in \C^n$, and let $w \in C^2([x_0, \infty); \C^n)
 
 Every numbered theorem, proposition, lemma, and corollary in Sections~\ref{sec:intro}--\ref{sec:matrix} is formally verified end-to-end in Lean~4 (\code{leanprover/lean4:v4.36.0}, pinned Mathlib \code{v4.36.0}) with \code{autoImplicit = false}, zero \code{sorry}, zero custom axioms, zero axiomatic wrappers, and strictly the three standard Lean axioms \code{[propext, Classical.choice, Quot.sound]}.
 To keep verification fast, modular, and comfortably within runner memory budgets, the $40$ specification theorems are partitioned across three disjoint parallel comparator shards (Table~\ref{tab:shards}), accompanied by \code{lean/Headline.lean}, whose five flagship corollaries are stated directly in raw Mathlib primitives with zero custom definitions for a five-minute referee audit.
+The canonical archival links for this release are:
+\begin{itemize}
+  \item \emph{Repository:} {\small\url{https://github.com/syz51/split-dual-sonin-polya-heun}}
+  \item \emph{Zenodo Concept DOI:} {\small\url{https://doi.org/10.5281/zenodo.24867611}}
+  \item \emph{Palomar Registry (\code{PALOMAR-2026-12-06-000071}, independently reviewing the raw-Mathlib statement surface \code{lean/Headline.lean}):}\\
+  {\small\url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000071&version=1}}
+\end{itemize}
 
 \begin{table}[t]
 \centering
